@@ -12,7 +12,7 @@ This file tracks repository and engineering changes. A tooling or documentation 
 - Added weekly Dependabot update checks for Python dependencies and GitHub Actions.
 - Added strict YOLO dataset auditing for image decoding, class-map consistency, annotation values, split structure, and exact cross-split duplicate images.
 - Added JSON audit reports and an optional fail-on-warnings mode.
-- Expanded RodentAI synthetic regression tests to 26 cases, including CLI behavior and dataset-audit edge cases.
+- Expanded RodentAI synthetic regression tests to 28 cases, including CLI behavior, bounding-box geometry, and dataset-audit edge cases.
 - Added a dedicated dataset-audit guide with commands, exit codes, severity rules, and explicit limitations.
 - Added a Python 3.10/3.11/3.12 CI matrix with Ruff linting and pytest coverage reporting with an enforced 80% minimum.
 - Training and evaluation scripts now run the dataset audit before starting a model operation.
