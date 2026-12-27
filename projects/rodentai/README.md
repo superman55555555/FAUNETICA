@@ -2,91 +2,108 @@
 
 <sub>FAUNETICA · Animal Intelligence Lab</sub>
 
-**RodentAI is the first active FAUNETICA research project.** Its initial task is single-class rodent detection using YOLO-format bounding-box annotations. The first goal is not to claim high accuracy; it is to establish a trustworthy, repeatable baseline and understand where it fails.
+**RodentAI is the first active FAUNETICA project.** Its initial task is to detect rodents in images using bounding boxes. The first target is a trustworthy baseline—not an impressive but unverified accuracy number.
 
-## Current recorded dataset snapshot
+## Current status
 
-| Split | Images | Label files |
-|---|---:|---:|
-| Train | 228 | 228 |
-| Validation | 21 | 21 |
-| Test | 11 | 11 |
-| **Total** | **260** | **260** |
+**Early development.** The repository contains starter tools for checking a dataset, running tests, training a YOLO model, and evaluating a saved checkpoint.
 
-The recorded class list contains only `Mouse`. These counts are project notes and must be checked against the actual data before a formal dataset release. Dataset source, license, attribution, collection details, annotation quality, and split leakage have not yet been independently verified.
+**Not yet verified:** the original dataset has not been independently audited here; its source and license still need confirmation; no trained model score or real-world reliability claim is published.
 
-## Working capabilities in this repository
+## Dataset notes
 
-- **YOLO dataset audit:** checks the dataset YAML, split directories, image/label pairing, class IDs, numeric values, normalized coordinates, and bounding-box dimensions.
-- **Command-line interface:** emits a machine-readable JSON report and returns a non-zero exit code when errors are found.
-- **Training entry point:** loads a versioned YAML configuration and starts an Ultralytics YOLO training run.
-- **Evaluation entry point:** evaluates a checkpoint on an explicitly selected validation or test split.
-- **Automated tests:** cover valid labels and common annotation errors.
+The currently recorded snapshot is:
 
-These tools are an initial engineering baseline. They have not yet been run against the private/original RodentAI dataset in this repository session, and no model score is claimed.
+| Split | Images |
+|---|---:|
+| Training | 228 |
+| Validation | 21 |
+| Test | 11 |
+| **Total** | **260** |
+
+The recorded class list contains only `Mouse`. These are historical project notes, not an independently verified dataset report. Check the actual files before relying on these counts.
+
+## What you can do with the current code
+
+- Check whether a YOLO dataset has the expected folder structure.
+- Find missing image/label pairs and invalid bounding-box values.
+- Save a machine-readable audit report.
+- Run the included synthetic tests.
+- Start a training run from a YAML configuration.
+- Evaluate a checkpoint on validation or test data.
+
+The validator checks file structure and annotation format. It cannot decide whether an image is labeled correctly or whether the dataset represents real-world conditions.
 
 ## Quick start
 
-From this directory:
+Run these commands from the `projects/rodentai` directory.
+
+Install the package and development tools:
 
 ```bash
 python -m pip install -e ".[dev]"
+```
+
+Run the automated tests:
+
+```bash
 pytest
 ```
 
-Audit a dataset arranged in YOLO detection format:
+Audit a dataset in YOLO detection format:
 
 ```bash
 rodentai audit-dataset --root /path/to/rodent-dataset --json audit-report.json
 ```
 
-If the dataset YAML is stored elsewhere:
+If the dataset YAML file is stored elsewhere:
 
 ```bash
 rodentai audit-dataset --root /path/to/rodent-dataset --yaml /path/to/data.yaml
 ```
 
-Install the optional training dependency:
+To install the optional training dependency:
 
 ```bash
 python -m pip install -e ".[train]"
 ```
 
-Review and edit `configs/train.baseline.yaml` before training:
+Review `configs/train.baseline.yaml` before starting a training run:
 
 ```bash
 python scripts/train.py --config configs/train.baseline.yaml
 ```
 
-Evaluate a trained checkpoint:
+Evaluate a checkpoint:
 
 ```bash
 python scripts/evaluate.py --weights /path/to/best.pt --data /path/to/data.yaml --split test
 ```
 
-Do not use the test split for model selection or repeated tuning.
+Do not use the test split to tune the model. Use validation data while developing, and keep the test split for a final evaluation.
 
-## Project map
+## Project files
 
-- `src/rodentai/` — importable package and dataset validation logic.
-- `scripts/` — training, evaluation, and maintenance entry points.
-- `configs/` — example dataset and baseline training configuration.
-- `data/` — dataset documentation and manifests; raw data is not committed.
-- `docs/` — dataset protocol and experiment workflow.
-- `experiments/` — records for individual runs.
-- `tests/` — automated checks using synthetic fixtures.
+- `src/rodentai/` — dataset validation package and command-line interface.
+- `scripts/` — training, evaluation, and audit entry points.
+- `configs/` — example dataset and training settings.
+- `tests/` — automated checks using synthetic sample data.
+- `docs/` — dataset and experiment instructions.
+- `data/` — documentation and manifests; the raw dataset is not included.
 
-## Research priorities
+## What happens next
 
-1. Verify dataset provenance, license, and permitted use.
-2. Audit labels and visually inspect representative samples.
-3. Check duplicates and near-duplicate leakage between splits.
-4. Freeze a versioned dataset manifest.
-5. Run and record a reproducible baseline.
-6. Analyze false positives and false negatives by lighting, scale, pose, occlusion, and background.
-7. Expand data diversity based on measured failure modes.
-8. Publish a model card only when evaluation evidence is available.
+1. Confirm the exact dataset source, license, and usage permissions.
+2. Audit the real images and annotations.
+3. Inspect a representative sample by eye.
+4. Check for duplicate images across the data splits.
+5. Save a versioned dataset manifest.
+6. Train and evaluate a reproducible baseline.
+7. Study missed detections and false alarms before changing the model.
 
-## Status
+## What RodentAI does not claim
 
-**Early experimental baseline.** The dataset-audit utility and starter workflow are implemented in the repository. Training results, generalization claims, and production readiness remain unverified.
+- It does not claim to identify every rodent species.
+- It does not claim reliable performance in every environment.
+- It does not publish an accuracy score without a documented evaluation.
+- Passing software tests does not mean the model itself has been validated.
