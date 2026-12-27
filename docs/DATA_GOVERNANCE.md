@@ -5,20 +5,18 @@ A dataset is not automatically safe or legal to use just because it can be downl
 ## 1. Check permissions first
 
 For every dataset, record:
-
 - Name, version, source, and date accessed.
 - Creator or maintainer, when known.
 - License and allowed uses.
 - Whether commercial use or redistribution is allowed.
 - Required attribution and citation.
-- Any restrictions, removal rules, or access conditions.
+- Restrictions, removal rules, or access conditions.
 
 If the license is missing or unclear, do not assume the data can be redistributed or used commercially.
 
 ## 2. Describe what the data contains
 
 Record:
-
 - Animal classes and their exact meanings.
 - Annotation format and labeling instructions.
 - Number of images and annotations in each split.
@@ -42,7 +40,7 @@ If a privacy or licensing concern is reported, pause the affected publication or
 
 Do not put large datasets or model weights into ordinary Git history by default. Use storage with suitable access controls and document where the files live.
 
-For important files, record a version and checksum so that users can verify they have the intended data.
+For important files, record a version and checksum so users can verify they have the intended data.
 
 ## 5. Keep licenses separate
 
