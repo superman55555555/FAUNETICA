@@ -13,7 +13,9 @@ This roadmap separates completed repository engineering from research outcomes t
 - [x] Image readability, label-format, class-map, and exact cross-split duplicate checks.
 - [x] Synthetic tests for common valid and invalid dataset cases.
 - [x] GitHub Actions checks across Python 3.10, 3.11, and 3.12.
-- [x] Ruff lint checks and pytest coverage reporting.\n- [x] Wheel build and installed CLI smoke test in CI.\n- [x] Weekly dependency update proposals for Python packages and GitHub Actions.
+- [x] Ruff lint checks and pytest coverage reporting.
+- [x] Wheel build and installed CLI smoke test in CI.
+- [x] Weekly dependency update proposals for Python packages and GitHub Actions.
 - [ ] Add release automation after package behavior and versioning stabilize.
 - [ ] Review public documentation whenever implementation behavior changes.
 
