@@ -45,3 +45,13 @@ For important files, record a version and checksum so users can verify they have
 ## 5. Keep licenses separate
 
 The repository's software license does not automatically apply to datasets, images, pretrained models, or third-party assets. Each resource must follow its own license and attribution requirements.
+
+
+## 6. Protect credentials and notebook outputs
+
+- Never hard-code API keys, access tokens, passwords, or private URLs in notebooks, source files, screenshots, or experiment manifests.
+- Use environment variables or the notebook platform's secret manager (for example, Colab Secrets).
+- Do not print credentials in cell output. Clear outputs before sharing or archiving a notebook.
+- Rotate any credential that has been embedded in a notebook or otherwise exposed beyond its intended secret store.
+- Check both notebook source cells and saved outputs; secrets can remain in either.
+- Keep private experiment logs and notebook exports out of the public repository unless they have been reviewed and sanitized.
