@@ -17,14 +17,12 @@ Turn careful animal-focused research into practical computer-vision systems—wi
 
 ## Research scope
 
-FAUNETICA coordinates focused projects:
-
 - **RodentAI:** rodent detection and recognition; the first active research track.
 - **CanineAI:** planned canine detection and recognition research.
 - **FelineAI:** planned feline detection and recognition research.
 - **FaunaVision:** long-term research into general animal-vision systems.
 
-These are scopes of work, not claims that finished models exist.
+These are project scopes, not claims that finished models exist.
 
 ## Principles
 
