@@ -1,0 +1,13 @@
+# Baseline proposal for the first reproducible RodentAI training run.
+# Confirm the dataset card and audit report before running.
+model: yolov8n.pt
+data: /path/to/rodent-dataset/data.yaml
+epochs: 100
+imgsz: 640
+batch: 16
+seed: 42
+deterministic: true
+workers: 4
+patience: 20
+project: runs/rodentai
+name: baseline-yolov8n
