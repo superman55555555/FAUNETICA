@@ -227,7 +227,7 @@ def audit_yolo_dataset(dataset_root: str | Path,
             label_path = _image_to_label(image, image_dir, label_dir)
             try:
                 with Image.open(image) as opened:
-                    opened.verify()
+                    opened.load()
             except (OSError, ValueError) as exc:
                 _issue(report, "error", "image_unreadable",
                        f"Image cannot be decoded: {exc}", image)
