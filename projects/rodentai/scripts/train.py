@@ -1,9 +1,8 @@
 """Run a configured Ultralytics YOLO training experiment.
 
-Install the optional training dependencies with: pip install -e ".[train]"
-The dataset must be audited and its license/provenance documented first.
+Install optional training dependencies with: pip install -e ".[train]"
+Audit the dataset and document its provenance before training.
 """
-
 from __future__ import annotations
 
 import argparse
@@ -16,7 +15,11 @@ def main() -> int:
     parser.add_argument("--config", type=Path, required=True)
     args = parser.parse_args()
 
-    config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    try:
+        config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        raise SystemExit(f"Cannot read training config: {exc}") from exc
+
     if not isinstance(config, dict):
         raise SystemExit("Training config must be a YAML mapping.")
 
@@ -34,7 +37,8 @@ def main() -> int:
     except ImportError as exc:
         raise SystemExit('Install training dependencies: pip install -e ".[train]"') from exc
 
-    model = YOLO(config["model"])
+    model_name = config.pop("model")
+    model = YOLO(model_name)
     results = model.train(**config)
     print(f"Training finished. Results: {results}")
     return 0
