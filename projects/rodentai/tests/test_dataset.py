@@ -109,7 +109,7 @@ def test_non_contiguous_yaml_class_ids_are_rejected(tmp_path: Path) -> None:
 def test_missing_test_split_is_warning_not_error(tmp_path: Path) -> None:
     make_dataset(tmp_path)
     write_valid_png(tmp_path / "images/train/sample.png")
-    write_valid_png(tmp_path / "images/val/sample.png")
+    write_valid_png(tmp_path / "images/val/sample.png", (70, 80, 90))
     report = audit_yolo_dataset(tmp_path)
     assert report.passed
     assert any(issue.code == "split_directory_missing" for issue in report.issues)
