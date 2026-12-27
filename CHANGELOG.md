@@ -12,6 +12,7 @@ This file tracks repository and engineering changes. A tooling or documentation 
 - Expanded RodentAI synthetic regression tests from 3 to 11 cases.
 - Added a dedicated dataset-audit guide with commands, exit codes, severity rules, and explicit limitations.
 - Added a Python 3.10/3.11/3.12 CI matrix with Ruff linting and pytest coverage reporting.
+- Training and evaluation scripts now run the dataset audit before starting a model operation.
 
 ### Changed
 - Improved RodentAI onboarding, dataset protocol, experiment workflow, contribution instructions, documentation navigation, and roadmap.
