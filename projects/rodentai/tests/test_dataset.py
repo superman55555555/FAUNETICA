@@ -28,7 +28,7 @@ def write_valid_png(path: Path, color: tuple[int, int, int] = (20, 40, 60)) -> N
 def test_valid_dataset_and_negative_samples_pass(tmp_path: Path) -> None:
     make_dataset(tmp_path)
     write_valid_png(tmp_path / "images/train/sample.png")
-    write_valid_png(tmp_path / "images/val/sample.png")
+    write_valid_png(tmp_path / "images/val/sample.png", (70, 80, 90))
     report = audit_yolo_dataset(tmp_path)
     assert report.passed
     assert report.splits["train"] == {"images": 1, "labels": 1, "objects": 0}
