@@ -1,11 +1,12 @@
-"""Evaluate a trained Ultralytics YOLO checkpoint."""
-
+"""Evaluate a trained Ultralytics YOLO checkpoint after auditing its dataset."""
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
 
 from ultralytics import YOLO
+
+from rodentai.dataset import audit_yolo_dataset
 
 
 def main() -> int:
@@ -17,13 +18,29 @@ def main() -> int:
     parser.add_argument("--device", default=None)
     args = parser.parse_args()
 
-    if not args.weights.is_file():
-        raise SystemExit(f"Checkpoint not found: {args.weights}")
-    if not args.data.is_file():
-        raise SystemExit(f"Dataset YAML not found: {args.data}")
+    weights = args.weights.expanduser().resolve()
+    data_path = args.data.expanduser().resolve()
+    if not weights.is_file():
+        raise SystemExit(f"Checkpoint not found: {weights}")
+    if not data_path.is_file():
+        raise SystemExit(f"Dataset YAML not found: {data_path}")
 
-    model = YOLO(str(args.weights))
-    metrics = model.val(data=str(args.data), split=args.split, imgsz=args.imgsz, device=args.device)
+    report = audit_yolo_dataset(data_path.parent, data_path)
+    if not report.passed:
+        raise SystemExit(
+            f"Dataset audit failed with {report.errors} error(s); evaluation was not started."
+        )
+    split_info = report.splits.get(args.split)
+    if not split_info or split_info["images"] == 0:
+        raise SystemExit(f"The requested '{args.split}' split contains no images.")
+
+    model = YOLO(str(weights))
+    metrics = model.val(
+        data=str(data_path),
+        split=args.split,
+        imgsz=args.imgsz,
+        device=args.device,
+    )
     print(metrics)
     return 0
 
