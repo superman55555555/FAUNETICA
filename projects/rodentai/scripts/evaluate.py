@@ -4,8 +4,6 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from ultralytics import YOLO
-
 from rodentai.dataset import audit_yolo_dataset
 
 
@@ -33,6 +31,11 @@ def main() -> int:
     split_info = report.splits.get(args.split)
     if not split_info or split_info["images"] == 0:
         raise SystemExit(f"The requested '{args.split}' split contains no images.")
+
+    try:
+        from ultralytics import YOLO
+    except ImportError as exc:
+        raise SystemExit('Install evaluation dependencies: pip install -e ".[train]"') from exc
 
     model = YOLO(str(weights))
     metrics = model.val(
