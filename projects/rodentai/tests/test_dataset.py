@@ -221,13 +221,11 @@ def test_invalid_yaml_encoding_is_reported(tmp_path: Path) -> None:
     report = audit_yolo_dataset(tmp_path)
     assert any(issue.code == "yaml_read_failed" for issue in report.issues)
 
-
-
 def test_bounding_box_outside_image_is_rejected(tmp_path: Path) -> None:
     make_dataset(tmp_path)
     make_readable_images(tmp_path)
     (tmp_path / "labels/train/sample.txt").write_text(
-        "0 0.1 0.5 0.4 0.2\\n", encoding="utf-8"
+        "0 0.1 0.5 0.4 0.2\n", encoding="utf-8"
     )
     report = audit_yolo_dataset(tmp_path)
     assert any(issue.code == "bounding_box_out_of_bounds" for issue in report.issues)
@@ -236,7 +234,7 @@ def test_bounding_box_outside_image_is_rejected(tmp_path: Path) -> None:
 def test_duplicate_normalized_class_ids_are_rejected(tmp_path: Path) -> None:
     make_dataset(tmp_path)
     (tmp_path / "data.yaml").write_text(
-        'names:\\n  0: Mouse\\n  "0": Rat\\n', encoding="utf-8"
+        'names:\n  0: Mouse\n  "0": Rat\n', encoding="utf-8"
     )
     report = audit_yolo_dataset(tmp_path)
     assert any(issue.code == "invalid_class_names" for issue in report.issues)
