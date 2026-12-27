@@ -1,35 +1,48 @@
 # Contributing to FAUNETICA
 
-Thanks for considering a contribution. FAUNETICA is an early-stage research project. Clear, reviewable improvements matter more than large changes or inflated claims.
+Thanks for considering a contribution. FAUNETICA is an early-stage research project. We value small, reviewable changes, reproducible evidence, and honest limitations.
 
-## Where to start
+## Before you start
 
-1. Read the [main README](README.md).
-2. Open the guide for the project you want to improve.
-3. Check existing GitHub issues and pull requests.
-4. For a substantial change, open an issue first and explain the problem and proposed solution.
+1. Read the [project overview](README.md).
+2. Open the relevant project guide.
+3. Check existing issues and pull requests.
+4. For a substantial change, open an issue first and explain the problem and proposed approach.
+
+## Local development: RodentAI
+
+From `projects/rodentai`:
+
+```bash
+python -m pip install -e ".[dev]"
+ruff check src tests scripts
+pytest --cov=rodentai --cov-report=term-missing
+```
+
+The CI workflow runs the lint and test suite on Python 3.10, 3.11, and 3.12. A local pass on one interpreter is useful, but the pull request must pass the complete workflow.
 
 ## What makes a good contribution?
 
-- Code that solves a clear problem.
-- Tests for behavior that can be tested.
-- Documentation that helps a new person understand or use the project.
-- Dataset-quality checks and carefully documented research.
-- Reproducible experiments with honest limitations.
+- A focused change that solves a clear problem.
+- Tests for new behavior and regression cases.
+- Documentation that matches the actual implementation.
+- Dataset-quality work with source and license information.
+- Reproducible experiments with complete settings and limitations.
 
-Keep changes focused. Explain why they are needed. Prefer readable, maintainable code over clever shortcuts.
+Prefer readable, maintainable code over clever shortcuts. Avoid adding dependencies unless they provide clear value.
 
 ## Data and model contributions
 
-Before uploading or using images, datasets, pretrained weights, or other assets, check their source and license. Do not commit credentials, private data, restricted datasets, or model weights without an approved distribution plan.
+Before using or uploading images, datasets, pretrained weights, or other assets, verify their source and license. Do not commit credentials, private data, restricted datasets, or model weights without an approved distribution plan.
 
-For research changes, document the dataset version, split, configuration, evaluation method, and known limitations. Never tune against a held-out test set.
+For research changes, record the dataset version, split, configuration, evaluation method, and known limitations. Never use a held-out test split to tune a model.
 
 ## Pull request checklist
 
-- [ ] The change has a clear purpose.
-- [ ] Relevant documentation has been updated.
-- [ ] Tests or validation steps are included, or their absence is explained.
+- [ ] The change has a clear purpose and a focused scope.
+- [ ] Tests cover new behavior and relevant failure cases.
+- [ ] `ruff check src tests scripts` passes for RodentAI changes.
+- [ ] Documentation and examples match the implementation.
 - [ ] No secrets, private data, or unlicensed assets are included.
 - [ ] Research claims are supported by reproducible evidence.
 
