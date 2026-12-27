@@ -254,7 +254,7 @@ def test_non_integer_class_map_keys_are_rejected(tmp_path: Path) -> None:
 def test_duplicate_yaml_mapping_keys_are_rejected(tmp_path: Path) -> None:
     make_dataset(tmp_path)
     (tmp_path / "data.yaml").write_text(
-        "names:\\n  0: Mouse\\n  0: Rat\\n", encoding="utf-8"
+        "names:\n  0: Mouse\n  0: Rat\n", encoding="utf-8"
     )
     report = audit_yolo_dataset(tmp_path)
     assert any(issue.code == "yaml_duplicate_key" for issue in report.issues)
