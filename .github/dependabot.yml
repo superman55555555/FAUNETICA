@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/projects/rodentai"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      runtime-dependencies:
+        patterns:
+          - "PyYAML"
+          - "Pillow"
+          - "ultralytics"
+      development-dependencies:
+        patterns:
+          - "pytest"
+          - "pytest-cov"
+          - "ruff"
+          - "setuptools"
+          - "wheel"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns:
+          - "*"
