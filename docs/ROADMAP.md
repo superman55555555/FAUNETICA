@@ -14,7 +14,8 @@ This roadmap separates completed repository engineering from research outcomes t
 - [x] Synthetic tests for common valid and invalid dataset cases.
 - [x] GitHub Actions compatibility matrix for Python 3.10–3.15.
 - [x] Ruff formatting, lint, and pytest coverage reporting.
-- [x] Linux Python 3.10–3.15 matrix and Windows smoke tests.\n- [ ] macOS smoke tests (current verification run is still queued for the macOS runner).
+- [x] Linux Python 3.10–3.15 matrix and Windows smoke tests.
+- [ ] macOS smoke tests (current verification run is still queued for the macOS runner).
 - [x] Bandit static security scanning and pip-audit dependency checks (latest run passed).
 - [x] Wheel and source-distribution build, metadata validation, clean wheel installation, dependency check, and CLI smoke test in CI.
 - [x] Weekly dependency update proposals for Python packages and GitHub Actions.
