@@ -1,51 +1,79 @@
 # Research Standards
 
-These rules help readers understand whether a result is trustworthy and whether another person can reproduce it.
+These standards make results understandable, reproducible, and appropriately limited. They apply to every FAUNETICA project.
 
-## 1. Record every meaningful experiment
+## 1. Record each meaningful experiment
 
-An experiment record should include:
-- The question the experiment tries to answer.
-- The dataset and exact version.
-- The data split used.
-- The code revision and complete training settings.
-- Model architecture and pretrained weights, if any.
-- Software environment, hardware, and random seed where relevant.
-- How training was run and when it stopped.
-- The evaluation script and metrics.
-- Results, failure examples, limitations, and reproduction steps.
+An experiment record should identify:
 
-If these details are missing, describe the result as exploratory—not reproducible or validated.
+- The research question and hypothesis.
+- Dataset name, version, source, license, and checksum or manifest reference.
+- Exact train, validation, and test split identifiers.
+- Code commit and complete training configuration.
+- Model architecture and pretrained weights, including their source and license.
+- Python, framework, dependency, driver, and relevant hardware versions.
+- Random seeds and determinism settings.
+- Training duration, stopping conditions, and selected checkpoint.
+- Evaluation command, split, metrics, and thresholds.
+- Error examples, known limitations, and reproduction steps.
 
-## 2. Keep data splits separate
+If essential details are missing, call the result exploratory—not reproducible or validated.
 
-- **Training data** teaches the model.
-- **Validation data** helps choose settings and checkpoints.
-- **Test data** is held back for a final, independent check.
+## 2. Protect split independence
 
-Do not repeatedly tune a model against the test set. If test results influence model choices, that test set is no longer an untouched final check.
+- **Training data** is used to fit model parameters.
+- **Validation data** is used to select checkpoints and tune settings.
+- **Test data** is held back for final evaluation.
 
-Check for duplicate and near-duplicate images across splits. Otherwise, a model may appear to perform well because it has effectively seen the same image before.
+Do not repeatedly tune against the test set. If test results influence model choices, that test set is no longer an untouched final holdout.
 
-## 3. Report metrics with context
+File-level duplicate checks are useful but insufficient. Where metadata permits, also check near-duplicates and shared animals, recording sessions, cameras, locations, or video sequences across splits. Split by the underlying independent subject or collection unit when that is necessary to prevent leakage.
+
+## 3. Validate data before training
+
+Before a run:
+
+1. Verify source, license, attribution, permitted use, and privacy conditions.
+2. Freeze the dataset version and split manifest.
+3. Run the project-specific structural and annotation audit.
+4. Investigate every error and warning.
+5. Inspect a representative sample of images and annotations.
+6. Record class balance, collection conditions, and known gaps.
+
+Automated checks cannot establish that an animal was labeled correctly. Human review remains necessary.
+
+## 4. Report metrics with context
 
 For object detection, report relevant measures such as:
-- Precision: how many predicted detections were correct.
-- Recall: how many real objects the model found.
-- mAP: a summary of detection quality across confidence and overlap criteria.
 
-Always state the IoU threshold or thresholds, averaging method, dataset version, split, image size, and evaluation settings. Include per-class results when there is more than one class.
+- Precision and recall.
+- mAP at stated IoU thresholds (for example, mAP50 and mAP50-95).
+- Per-class results when multiple classes exist.
+- Confusion or error summaries where the task supports them.
 
-When reporting speed, include hardware, runtime, image dimensions, batch size, and measurement method. A speed number without this context is not useful for comparison.
+Always state dataset version, split, image size, confidence and IoU thresholds, averaging method, and evaluation implementation. Do not compare numbers produced under materially different settings as if they were directly equivalent.
 
-## 4. Study mistakes, not just scores
+For speed claims, include hardware, runtime, image dimensions, batch size, warm-up policy, and measurement method.
 
-Review false positives and missed objects. Where possible, group failures by lighting, object size, pose, occlusion, background, image quality, and camera conditions.
+## 5. Analyze failures
 
-A single overall score can hide important weaknesses.
+Review false positives and missed objects, not just aggregate scores. Where possible, group failures by lighting, object size, pose, occlusion, background, image quality, camera, environment, and species or class.
 
-## 5. Make careful claims
+A high aggregate score can hide systematic failures in a small but important subgroup.
 
-Do not claim that a model recognizes every animal, breed, or species based on a narrow dataset. Do not call a model validated because its code tests pass or a demo looks convincing.
+## 6. Make claims proportional to evidence
 
-Clearly separate an idea, an early experiment, a measured result, an independently evaluated result, and a released model with documented limitations.
+Do not claim universal animal, breed, or species recognition from a narrow dataset. Do not call a model validated because software tests pass or a demo looks convincing.
+
+Keep these states distinct:
+
+- Idea or planned scope.
+- Working software.
+- Experimental model run.
+- Measured result on a named dataset and split.
+- Independently evaluated result with error analysis.
+- Released model with version, license, instructions, and limitations.
+
+## 7. Preserve negative results
+
+Record failed runs, unexpected behavior, and changes to data or configuration when they affect interpretation. Do not selectively publish only favorable experiments while presenting them as the complete evidence.
