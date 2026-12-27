@@ -1,20 +1,24 @@
-"""Validation utilities for YOLO-format object-detection datasets.
+"""Strict, read-only validation for YOLO object-detection datasets.
 
-The validator intentionally does not modify images or labels. It reports structural
-problems so a maintainer can inspect and fix the source data deliberately.
+The audit checks dataset structure, YAML class definitions, image readability,
+label syntax, and exact image duplicates across data splits. It never edits data.
 """
-
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
+import math
+
 import yaml
+from PIL import Image, UnidentifiedImageError
 
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tif", ".tiff"}
+SPLITS = ("train", "val", "test")
 
 
-@dataclass
+@dataclass(frozen=True)
 class Issue:
     severity: str
     code: str
@@ -43,6 +47,7 @@ class DatasetReport:
 
     def to_dict(self) -> dict[str, Any]:
         return {
+            "schema_version": 1,
             "dataset_root": self.dataset_root,
             "passed": self.passed,
             "error_count": self.errors,
@@ -52,134 +57,189 @@ class DatasetReport:
         }
 
 
+def _issue(report: DatasetReport, severity: str, code: str, message: str,
+           path: Path | None = None, line: int | None = None) -> None:
+    report.issues.append(Issue(severity, code, message, str(path) if path else None, line))
+
+
 def _image_to_label(image: Path, image_dir: Path, label_dir: Path) -> Path:
-    relative = image.relative_to(image_dir)
-    return (label_dir / relative).with_suffix(".txt")
+    return (label_dir / image.relative_to(image_dir)).with_suffix(".txt")
 
 
 def _read_class_names(data_yaml: Path, report: DatasetReport) -> list[str] | None:
     try:
         payload = yaml.safe_load(data_yaml.read_text(encoding="utf-8"))
-    except (OSError, yaml.YAMLError) as exc:
-        report.issues.append(Issue("error", "yaml_read_failed", str(exc), str(data_yaml)))
+    except (OSError, UnicodeError, yaml.YAMLError) as exc:
+        _issue(report, "error", "yaml_read_failed", f"Cannot read dataset YAML: {exc}", data_yaml)
         return None
 
     if not isinstance(payload, dict):
-        report.issues.append(Issue("error", "yaml_not_mapping", "Dataset YAML must contain a mapping.", str(data_yaml)))
+        _issue(report, "error", "yaml_not_mapping", "Dataset YAML must contain a mapping.", data_yaml)
         return None
 
     names = payload.get("names")
     if isinstance(names, dict):
         try:
-            ordered = [names[key] for key in sorted(names, key=lambda value: int(value))]
-        except (ValueError, TypeError, KeyError):
-            report.issues.append(Issue("error", "invalid_class_names", "'names' keys must be integer class IDs.", str(data_yaml)))
+            indexed = {int(key): value for key, value in names.items()}
+        except (ValueError, TypeError):
+            _issue(report, "error", "invalid_class_names", "Class-name keys must be integer IDs.", data_yaml)
             return None
-        names = ordered
+        if sorted(indexed) != list(range(len(indexed))):
+            _issue(report, "error", "non_contiguous_class_ids", "Class IDs must be contiguous and start at 0.", data_yaml)
+            return None
+        names = [indexed[index] for index in range(len(indexed))]
 
-    if not isinstance(names, list) or not names or not all(isinstance(name, str) and name.strip() for name in names):
-        report.issues.append(Issue("error", "invalid_class_names", "'names' must be a non-empty list of class names.", str(data_yaml)))
+    if not isinstance(names, list) or not names or not all(
+        isinstance(name, str) and name.strip() for name in names
+    ):
+        _issue(report, "error", "invalid_class_names",
+               "'names' must be a non-empty list of non-empty strings.", data_yaml)
         return None
 
-    declared_count = payload.get("nc")
-    if declared_count is not None and declared_count != len(names):
-        report.issues.append(Issue("error", "class_count_mismatch", f"nc is {declared_count}, but names contains {len(names)} entries.", str(data_yaml)))
-
+    declared = payload.get("nc")
+    if declared is not None and (
+        isinstance(declared, bool) or not isinstance(declared, int) or declared != len(names)
+    ):
+        _issue(report, "error", "class_count_mismatch",
+               f"'nc' must equal the {len(names)} entries in 'names'.", data_yaml)
+        return None
     return names
 
 
 def _validate_label_file(label_path: Path, class_count: int, report: DatasetReport) -> int:
-    object_count = 0
     try:
         lines = label_path.read_text(encoding="utf-8").splitlines()
-    except OSError as exc:
-        report.issues.append(Issue("error", "label_read_failed", str(exc), str(label_path)))
-        return object_count
+    except (OSError, UnicodeError) as exc:
+        _issue(report, "error", "label_read_failed", f"Cannot read label file: {exc}", label_path)
+        return 0
 
-    for line_number, raw_line in enumerate(lines, start=1):
-        line = raw_line.strip()
+    objects = 0
+    for line_number, raw in enumerate(lines, start=1):
+        line = raw.strip()
         if not line:
             continue
         parts = line.split()
         if len(parts) != 5:
-            report.issues.append(Issue("error", "invalid_column_count", "Expected 5 values: class x_center y_center width height.", str(label_path), line_number))
+            _issue(report, "error", "invalid_column_count",
+                   "Expected 5 values: class_id x_center y_center width height.",
+                   label_path, line_number)
             continue
         try:
-            class_value = float(parts[0])
-            coords = [float(value) for value in parts[1:]]
+            values = [float(part) for part in parts]
         except ValueError:
-            report.issues.append(Issue("error", "non_numeric_value", "Label row contains a non-numeric value.", str(label_path), line_number))
+            _issue(report, "error", "non_numeric_value",
+                   "Every label value must be numeric.", label_path, line_number)
             continue
 
-        if not class_value.is_integer():
-            report.issues.append(Issue("error", "non_integer_class", "Class ID must be an integer.", str(label_path), line_number))
+        class_value, *coords = values
+        if not math.isfinite(class_value) or not class_value.is_integer():
+            _issue(report, "error", "non_integer_class",
+                   "Class ID must be a finite integer.", label_path, line_number)
         elif not 0 <= int(class_value) < class_count:
-            report.issues.append(Issue("error", "class_id_out_of_range", f"Class ID {int(class_value)} is outside 0..{class_count - 1}.", str(label_path), line_number))
+            _issue(report, "error", "class_id_out_of_range",
+                   f"Class ID must be in the range 0..{class_count - 1}.",
+                   label_path, line_number)
 
-        if not all(0.0 <= value <= 1.0 for value in coords):
-            report.issues.append(Issue("error", "coordinate_out_of_range", "Normalized coordinates and dimensions must be between 0 and 1.", str(label_path), line_number))
-        if len(coords) == 4 and (coords[2] <= 0 or coords[3] <= 0):
-            report.issues.append(Issue("error", "non_positive_box", "Bounding-box width and height must be greater than zero.", str(label_path), line_number))
-        object_count += 1
+        if not all(math.isfinite(value) and 0.0 <= value <= 1.0 for value in coords):
+            _issue(report, "error", "coordinate_out_of_range",
+                   "Coordinates and dimensions must be finite and between 0 and 1.",
+                   label_path, line_number)
+        elif coords[2] <= 0 or coords[3] <= 0:
+            _issue(report, "error", "non_positive_box",
+                   "Bounding-box width and height must be greater than zero.",
+                   label_path, line_number)
+        objects += 1
+    return objects
 
-    return object_count
+
+def _image_digest(path: Path) -> str:
+    digest = sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
-def audit_yolo_dataset(dataset_root: str | Path, data_yaml: str | Path | None = None) -> DatasetReport:
-    """Audit images/labels split pairs and YOLO normalized bounding-box labels."""
+def audit_yolo_dataset(dataset_root: str | Path,
+                       data_yaml: str | Path | None = None) -> DatasetReport:
+    """Audit the expected images/{train,val,test} and labels/{train,val,test} layout."""
     root = Path(dataset_root).expanduser().resolve()
     report = DatasetReport(dataset_root=str(root))
-
     if not root.is_dir():
-        report.issues.append(Issue("error", "dataset_root_missing", "Dataset root directory does not exist.", str(root)))
+        _issue(report, "error", "dataset_root_missing",
+               "Dataset root directory does not exist.", root)
         return report
 
     yaml_path = Path(data_yaml).expanduser().resolve() if data_yaml else root / "data.yaml"
     if not yaml_path.is_file():
-        report.issues.append(Issue("error", "dataset_yaml_missing", "Could not find data.yaml; pass its path explicitly.", str(yaml_path)))
+        _issue(report, "error", "dataset_yaml_missing",
+               "Dataset YAML does not exist; pass --yaml or place data.yaml in the root.",
+               yaml_path)
         return report
 
     class_names = _read_class_names(yaml_path, report)
     if class_names is None:
         return report
 
-    for split in ("train", "val", "test"):
+    digests: dict[str, tuple[str, Path]] = {}
+    for split in SPLITS:
         image_dir = root / "images" / split
         label_dir = root / "labels" / split
-        if not image_dir.exists() and not label_dir.exists():
-            if split == "test":
-                continue
-            report.issues.append(Issue("warning", "split_missing", f"Missing {split} image and label directories.", str(root)))
+        required = split in ("train", "val")
+
+        if not image_dir.is_dir() or not label_dir.is_dir():
+            severity = "error" if required else "warning"
+            _issue(report, severity, "split_directory_missing",
+                   f"Both images/{split} and labels/{split} directories are expected.", root)
             report.splits[split] = {"images": 0, "labels": 0, "objects": 0}
             continue
 
-        if not image_dir.is_dir():
-            report.issues.append(Issue("error", "image_dir_missing", f"Missing images/{split} directory.", str(image_dir)))
-            images: list[Path] = []
-        else:
-            images = sorted(path for path in image_dir.rglob("*") if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES)
+        images = sorted(p for p in image_dir.rglob("*")
+                        if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES)
+        labels = sorted(label_dir.rglob("*.txt"))
+        if not images:
+            _issue(report, "error" if required else "warning", "split_empty",
+                   f"No supported images found in images/{split}.", image_dir)
 
-        if not label_dir.is_dir():
-            report.issues.append(Issue("error", "label_dir_missing", f"Missing labels/{split} directory.", str(label_dir)))
-            labels: list[Path] = []
-        else:
-            labels = sorted(label_dir.rglob("*.txt"))
-
-        image_labels = {_image_to_label(image, image_dir, label_dir).resolve() for image in images} if image_dir.is_dir() else set()
+        expected_labels = {_image_to_label(image, image_dir, label_dir).resolve()
+                           for image in images}
         actual_labels = {path.resolve() for path in labels}
         objects = 0
 
         for image in images:
             label_path = _image_to_label(image, image_dir, label_dir)
+            try:
+                with Image.open(image) as opened:
+                    opened.verify()
+            except (OSError, ValueError, UnidentifiedImageError) as exc:
+                _issue(report, "error", "image_unreadable",
+                       f"Image cannot be decoded: {exc}", image)
+            try:
+                digest = _image_digest(image)
+                if digest in digests and digests[digest][0] != split:
+                    previous_split, previous_path = digests[digest]
+                    _issue(report, "error", "duplicate_across_splits",
+                           f"Exact duplicate also exists in {previous_split}: {previous_path}.",
+                           image)
+                else:
+                    digests[digest] = (split, image)
+            except OSError as exc:
+                _issue(report, "error", "image_read_failed",
+                       f"Cannot read image bytes: {exc}", image)
+
             if not label_path.is_file():
-                report.issues.append(Issue("warning", "image_without_label", "Image has no matching label file; confirm whether it is an intentional negative sample.", str(image)))
-                continue
-            objects += _validate_label_file(label_path, len(class_names), report)
+                _issue(report, "warning", "image_without_label",
+                       "No matching label; confirm this is an intentional negative sample.",
+                       image)
+            else:
+                objects += _validate_label_file(label_path, len(class_names), report)
 
         for label in labels:
-            if label.resolve() not in image_labels:
-                report.issues.append(Issue("warning", "label_without_image", "Label file has no matching image.", str(label)))
+            if label.resolve() not in expected_labels:
+                _issue(report, "warning", "label_without_image",
+                       "Label file has no matching image.", label)
 
-        report.splits[split] = {"images": len(images), "labels": len(labels), "objects": objects}
-
+        report.splits[split] = {
+            "images": len(images), "labels": len(labels), "objects": objects
+        }
     return report
