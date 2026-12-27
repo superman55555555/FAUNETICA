@@ -1,16 +1,24 @@
-# Documentation
+# FAUNETICA Documentation
 
-This directory contains lab-wide documentation. Project-specific implementation details belong under the corresponding directory in `projects/`.
+This page helps you find the right guide. You do not need to read every document to get started.
 
-## Core documents
+## For new visitors
 
-- [Vision](VISION.md) — mission, scope, and principles.
-- [Architecture](ARCHITECTURE.md) — repository boundaries and technical organization.
-- [Roadmap](ROADMAP.md) — planned milestones and current priorities.
-- [Research standards](RESEARCH_STANDARDS.md) — reproducibility and evidence requirements.
-- [Data governance](DATA_GOVERNANCE.md) — dataset provenance, licensing, privacy, and handling.
-- [Decision records](decisions/README.md) — durable records of significant technical choices.
+- [Vision](VISION.md) — why FAUNETICA exists and what it is trying to do.
+- [Roadmap](ROADMAP.md) — what is done, what is being worked on, and what comes next.
+- [Architecture](ARCHITECTURE.md) — how the repository and projects fit together.
 
-## Document status
+## For contributors and researchers
 
-A document should make clear whether it describes an accepted policy, a current implementation, or a proposal. Plans are not evidence that a feature exists.
+- [Research standards](RESEARCH_STANDARDS.md) — how experiments and model results must be documented.
+- [Data governance](DATA_GOVERNANCE.md) — rules for dataset sources, licenses, privacy, and storage.
+- [Decision records](decisions/README.md) — important technical decisions and their reasoning.
+
+## Which document is authoritative?
+
+- The code and tests show what currently works.
+- The roadmap shows intended work; an unchecked item is not complete.
+- Research records and evaluation reports support scientific claims.
+- A policy document describes the rules contributors are expected to follow.
+
+If documentation and implementation disagree, do not assume the feature exists. Check the current code and report the mismatch.
