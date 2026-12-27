@@ -1,6 +1,6 @@
 # FAUNETICA Roadmap
 
-This roadmap separates completed repository engineering from research outcomes that still require evidence. A checked item means the corresponding work exists; it does not imply that a model is accurate or ready for deployment.
+This roadmap separates completed repository engineering from research outcomes that still require evidence. A checked item means the corresponding work exists; it does not imply that an AI model is accurate or ready for deployment.
 
 **Current priority: make RodentAI's data and baseline trustworthy before expanding into additional animal groups.**
 
@@ -12,12 +12,12 @@ This roadmap separates completed repository engineering from research outcomes t
 - [x] RodentAI dataset-audit package and CLI.
 - [x] Image readability, label-format, class-map, and exact cross-split duplicate checks.
 - [x] Synthetic tests for common valid and invalid dataset cases.
-- [x] GitHub Actions checks across Python 3.10, 3.11, and 3.12.
-- [x] Ruff lint checks and pytest coverage reporting.
-- [ ] Wheel build and installed CLI smoke test in CI (workflow added; awaiting successful run).
+- [x] GitHub Actions compatibility matrix for Python 3.10–3.15.
+- [x] Ruff lint and formatting checks, plus pytest coverage reporting.
+- [x] Wheel and source-distribution build, metadata validation, clean wheel installation, dependency check, and CLI smoke test in CI.
 - [x] Weekly dependency update proposals for Python packages and GitHub Actions.
 - [ ] Add release automation after package behavior and versioning stabilize.
-- [ ] Review public documentation whenever implementation behavior changes.
+- [ ] Add automated documentation/link validation if a maintained checker is selected and its scope is defined.
 
 ## 2. Establish trustworthy RodentAI data
 
