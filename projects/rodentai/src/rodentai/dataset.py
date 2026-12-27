@@ -5,11 +5,11 @@ label syntax, and exact image duplicates across data splits. It never edits data
 """
 from __future__ import annotations
 
+import math
 from dataclasses import asdict, dataclass, field
 from hashlib import sha256
 from pathlib import Path
 from typing import Any
-import math
 
 import yaml
 from PIL import Image
@@ -74,7 +74,13 @@ def _read_class_names(data_yaml: Path, report: DatasetReport) -> list[str] | Non
         return None
 
     if not isinstance(payload, dict):
-        _issue(report, "error", "yaml_not_mapping", "Dataset YAML must contain a mapping.", data_yaml)
+        _issue(
+            report,
+            "error",
+            "yaml_not_mapping",
+            "Dataset YAML must contain a mapping.",
+            data_yaml,
+        )
         return None
 
     names = payload.get("names")
@@ -82,10 +88,22 @@ def _read_class_names(data_yaml: Path, report: DatasetReport) -> list[str] | Non
         try:
             indexed = {int(key): value for key, value in names.items()}
         except (ValueError, TypeError):
-            _issue(report, "error", "invalid_class_names", "Class-name keys must be integer IDs.", data_yaml)
+            _issue(
+                report,
+                "error",
+                "invalid_class_names",
+                "Class-name keys must be integer IDs.",
+                data_yaml,
+            )
             return None
         if sorted(indexed) != list(range(len(indexed))):
-            _issue(report, "error", "non_contiguous_class_ids", "Class IDs must be contiguous and start at 0.", data_yaml)
+            _issue(
+                report,
+                "error",
+                "non_contiguous_class_ids",
+                "Class IDs must be contiguous and start at 0.",
+                data_yaml,
+            )
             return None
         names = [indexed[index] for index in range(len(indexed))]
 
@@ -203,7 +221,6 @@ def audit_yolo_dataset(dataset_root: str | Path,
 
         expected_labels = {_image_to_label(image, image_dir, label_dir).resolve()
                            for image in images}
-        actual_labels = {path.resolve() for path in labels}
         objects = 0
 
         for image in images:
