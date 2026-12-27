@@ -78,4 +78,4 @@ The audit does not:
 - establish dataset provenance, license rights, consent, or privacy compliance;
 - measure model accuracy or real-world performance.
 
-Review a sample of images and annotations manually, verify provenance and licensing, and record a dataset version before training. See [Data Governance](../../../docs/DATA_GOVERNANCE.md) and the [Dataset Protocol](DATASET_PROTOCOL.md).
+Training and evaluation entry points also run this audit automatically and stop when errors are found. That preflight does not replace manual review. Inspect images and annotations, verify provenance and licensing, and record a dataset version before training. See [Data Governance](../../../docs/DATA_GOVERNANCE.md) and the [Dataset Protocol](DATASET_PROTOCOL.md).
