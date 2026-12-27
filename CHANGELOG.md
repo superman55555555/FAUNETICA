@@ -9,7 +9,7 @@ This file tracks repository and engineering changes. A tooling or documentation 
 ### Added
 - Added strict YOLO dataset auditing for image decoding, class-map consistency, annotation values, split structure, and exact cross-split duplicate images.
 - Added JSON audit reports and an optional fail-on-warnings mode.
-- Expanded RodentAI synthetic regression tests from 3 to 11 cases.
+- Expanded RodentAI synthetic regression tests from 3 to 14 cases.
 - Added a dedicated dataset-audit guide with commands, exit codes, severity rules, and explicit limitations.
 - Added a Python 3.10/3.11/3.12 CI matrix with Ruff linting and pytest coverage reporting.
 - Training and evaluation scripts now run the dataset audit before starting a model operation.
