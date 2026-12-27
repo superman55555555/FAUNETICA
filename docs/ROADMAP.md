@@ -1,58 +1,57 @@
 # FAUNETICA Roadmap
 
-This page shows the order of work. It is a plan, not a promise that every item is already implemented.
+This roadmap separates completed repository engineering from research outcomes that still require evidence. A checked item means the corresponding work exists; it does not imply that a model is accurate or ready for deployment.
 
-**Current focus: make the first RodentAI workflow trustworthy before starting more model projects.**
+**Current priority: make RodentAI's data and baseline trustworthy before expanding into additional animal groups.**
 
-## 1. Repository foundation
+## 1. Repository and engineering foundation
 
-- [x] Public repository and project overview.
-- [x] Initial project pages and repository structure.
-- [x] Lab-wide vision, architecture, and research guidance.
-- [x] Contribution, security, and community guidance.
-- [x] RodentAI starter package, dataset validator, training/evaluation scripts, and synthetic tests.
-- [x] GitHub Actions workflow for the current RodentAI tests.
-- [ ] Review all public documentation and remove outdated or duplicate guidance.
-- [ ] Confirm the repository's licensing and attribution details.
+- [x] Public project overview and beginner-oriented documentation.
+- [x] Monorepo structure and project status definitions.
+- [x] Data governance, research standards, contribution, and security guidance.
+- [x] RodentAI dataset-audit package and CLI.
+- [x] Image readability, label-format, class-map, and exact cross-split duplicate checks.
+- [x] Synthetic tests for common valid and invalid dataset cases.
+- [x] GitHub Actions checks across Python 3.10, 3.11, and 3.12.
+- [x] Ruff lint checks and pytest coverage reporting.
+- [ ] Add release automation after package behavior and versioning stabilize.
+- [ ] Review public documentation whenever implementation behavior changes.
 
-## 2. Make the RodentAI dataset trustworthy
+## 2. Establish trustworthy RodentAI data
 
-- [ ] Locate and confirm the exact dataset version.
-- [ ] Verify its source, license, attribution, and permitted use.
-- [ ] Run the validator against the real dataset.
+- [ ] Locate and confirm the exact source dataset and version.
+- [ ] Verify license, attribution, permitted use, and redistribution terms.
+- [ ] Run the auditor against the real dataset and archive the JSON report.
 - [ ] Visually inspect representative images and annotations.
-- [ ] Check duplicate and near-duplicate images across train, validation, and test.
-- [ ] Record a versioned dataset manifest and dataset card.
+- [ ] Check near-duplicates and leakage by animal, camera, location, and recording session.
+- [ ] Record class balance, collection conditions, and known gaps.
+- [ ] Publish a versioned dataset card and split manifest.
 
-The previously recorded count is 260 images: 228 train, 21 validation, and 11 test, with one recorded class, `Mouse`. These figures are unverified notes until checked against the actual files.
+Historical notes list 260 images (228 train, 21 validation, 11 test) and one class, `Mouse`. These counts remain unverified until matched to the actual dataset files.
 
-## 3. Establish a reproducible baseline
+## 3. Produce a reproducible baseline
 
-- [ ] Pin and document the training environment.
-- [ ] Choose a baseline model that fits the available hardware.
-- [ ] Save the full configuration and code revision.
-- [ ] Train using the training split and select settings using validation data.
-- [ ] Evaluate on the held-out test split.
-- [ ] Publish metrics with their evaluation settings and hardware context.
+- [ ] Pin the experiment environment and record hardware/software versions.
+- [ ] Select a baseline appropriate to available compute.
+- [ ] Save the complete training configuration and source revision.
+- [ ] Train on train data and select settings using validation data.
+- [ ] Evaluate once on the held-out test split.
+- [ ] Report precision, recall, mAP, evaluation settings, and uncertainty where appropriate.
 - [ ] Review false positives, false negatives, and failure conditions.
 
 No accuracy target should be invented before a trustworthy baseline exists.
 
-## 4. Make RodentAI useful and understandable
+## 4. Make RodentAI useful
 
-- [ ] Define supported input formats and model outputs.
-- [ ] Add a simple, reproducible inference example.
-- [ ] Measure speed on clearly stated hardware.
+- [ ] Define supported input formats and output contract.
+- [ ] Add a reproducible inference interface and example.
+- [ ] Measure inference speed on stated hardware.
 - [ ] Document known limitations and unsupported conditions.
 - [ ] Release a model only when evaluation, licensing, and documentation are ready.
 
-## 5. Expand research only when ready
+## 5. Expand only when there is evidence and capacity
 
 - [ ] Define a concrete task and data requirements for CanineAI.
 - [ ] Define a concrete task and data requirements for FelineAI.
-- [ ] Assess FaunaVision only after specialized projects provide useful evidence.
-- [ ] Extract shared code only when multiple active projects genuinely need it.
-
-## How to read project status
-
-A checked engineering task means the corresponding repository work exists. It does not mean a model is accurate or ready for real-world use. See [the project maturity definitions](ARCHITECTURE.md#6-project-maturity).
+- [ ] Reassess FaunaVision after specialized projects provide useful evidence.
+- [ ] Extract shared code only when at least two active projects need the same stable behavior.
