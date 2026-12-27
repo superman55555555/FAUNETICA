@@ -118,7 +118,6 @@ def test_missing_test_split_is_warning_not_error(tmp_path: Path) -> None:
     assert any(issue.code == "split_directory_missing" for issue in report.issues)
 
 
-
 def test_yaml_must_be_a_mapping(tmp_path: Path) -> None:
     make_dataset(tmp_path)
     (tmp_path / "data.yaml").write_text("[]", encoding="utf-8")
