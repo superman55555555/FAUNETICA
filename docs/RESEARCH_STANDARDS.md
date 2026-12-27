@@ -1,36 +1,58 @@
-# Research and Evaluation Standards
+# Research Standards
 
-## Reproducibility
+These rules help readers understand whether a result is trustworthy and whether another person can reproduce it.
 
-Every experiment should record:
-- Research question and hypothesis.
-- Code revision or commit.
-- Dataset identifier, version, provenance, and split.
-- Model architecture and configuration.
-- Dependency and runtime environment.
-- Random seed where applicable.
-- Training procedure and stopping criteria.
-- Evaluation script version and metrics.
-- Known limitations and reproduction instructions.
+## 1. Record every meaningful experiment
 
-## Dataset separation
+An experiment record should include:
 
-- Training data is used to fit model parameters.
-- Validation data is used for model selection and iteration.
-- Test data is held out for final evaluation.
-- Do not tune thresholds, hyperparameters, or preprocessing against the test set.
-- Check for duplicate or near-duplicate leakage across splits.
+- What question the experiment tries to answer.
+- Which dataset and exact version were used.
+- Which data split was used.
+- The code revision and complete training settings.
+- Model architecture and pretrained weights, if any.
+- Software environment, hardware, and random seed where relevant.
+- How training was run and when it stopped.
+- Which evaluation script and metrics were used.
+- Results, failure examples, limitations, and reproduction steps.
 
-## Detection metrics
+If these details are missing, describe the result as exploratory—not reproducible or validated.
 
-When relevant, report precision, recall, and mean average precision with the IoU thresholds and averaging convention stated. Include per-class results where meaningful. Report inference speed with hardware, batch size, image dimensions, and measurement method.
+## 2. Keep data splits separate
 
-A metric without its evaluation context is incomplete.
+- **Training data** teaches the model.
+- **Validation data** helps choose settings and checkpoints.
+- **Test data** is held back for a final, independent check.
 
-## Error analysis
+Do not repeatedly tune a model against the test set. If test results influence model choices, that test set is no longer an untouched final check.
 
-Inspect false positives and false negatives. Where possible, group failures by lighting, scale, pose, occlusion, background, image quality, and class. Include representative examples only when their licenses and privacy constraints permit publication.
+Check for duplicate and near-duplicate images across splits. Otherwise, a model may appear to perform well because it has effectively seen the same image before.
 
-## Claims
+## 3. Report metrics with context
 
-Distinguish measured results from hypotheses and aspirations. Never imply broad real-world performance from a small or narrow dataset.
+For object detection, report relevant measures such as:
+
+- Precision: how many predicted detections were correct.
+- Recall: how many real objects the model found.
+- mAP: a summary of detection quality across confidence and overlap criteria.
+
+Always state the IoU threshold or thresholds, averaging method, dataset version, split, image size, and evaluation settings. Include per-class results when there is more than one class.
+
+When reporting speed, include hardware, runtime, image dimensions, batch size, and measurement method. A speed number without this context is not useful for comparison.
+
+## 4. Study mistakes, not just scores
+
+Review false positives and missed objects. Where possible, group failures by lighting, object size, pose, occlusion, background, image quality, and camera conditions.
+
+A single overall score can hide important weaknesses.
+
+## 5. Make careful claims
+
+Do not claim that a model recognizes every animal, breed, or species based on a narrow dataset. Do not call a model validated because its code tests pass or a demo looks convincing.
+
+Clearly separate:
+- an idea or hypothesis;
+- an early experiment;
+- a measured result;
+- an independently evaluated result;
+- a released model with documented limitations.
