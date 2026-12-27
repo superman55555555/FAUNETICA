@@ -1,34 +1,49 @@
-# Data Governance
+# Dataset and Data Governance
 
-Animal imagery and annotations must be handled with the same care as any other research asset.
+A dataset is not automatically safe or legal to use just because it can be downloaded. Before using or publishing animal images, understand where they came from and what permissions apply.
 
-## Before using a dataset
+## 1. Check permissions first
+
+For every dataset, record:
+
+- Name, version, source, and date accessed.
+- Creator or maintainer, when known.
+- License and allowed uses.
+- Whether commercial use or redistribution is allowed.
+- Required attribution and citation.
+- Any restrictions, removal rules, or access conditions.
+
+If the license is missing or unclear, do not assume the data can be redistributed or used commercially.
+
+## 2. Describe what the data contains
 
 Record:
-- Dataset name, version, source, and access date.
-- License and permitted uses, including redistribution and commercial-use limits.
-- Required attribution and citation.
-- Collection method and known collection limitations.
-- Classes, annotation format, and split definitions.
-- Whether images may contain people, addresses, vehicle plates, or other personal information.
-- Known consent, privacy, or removal constraints.
 
-## Dataset quality
+- Animal classes and their exact meanings.
+- Annotation format and labeling instructions.
+- Number of images and annotations in each split.
+- How training, validation, and test splits were created.
+- Known gaps, class imbalance, and collection limitations.
+- Changes made between dataset versions.
 
-- Check annotation consistency and class definitions.
-- Check duplicates and near-duplicates across splits.
-- Document class imbalance and missing coverage.
-- Keep a versioned manifest and change log.
-- Do not silently replace data used by a published experiment.
+Do not silently replace images or labels used in a published experiment.
 
-## Storage
+## 3. Check quality and privacy
 
-Do not commit large datasets to the repository by default. Keep metadata and reproducibility manifests in Git; store data in an appropriately permissioned location. Use checksums where practical.
+- Look for incorrect, inconsistent, or missing labels.
+- Check for duplicate images across data splits.
+- Document image-quality problems and missing conditions.
+- Check whether images contain people, faces, addresses, license plates, or other personal information.
+- Do not publish personal or sensitive information.
 
-## Privacy and takedown
+If a privacy or licensing concern is reported, pause the affected publication or distribution while it is investigated.
 
-Do not publish personal or sensitive information. If a valid removal request or licensing concern is received, pause affected distribution and investigate before continuing to use or redistribute the material.
+## 4. Store data responsibly
 
-## Model outputs
+Do not put large datasets or model weights into ordinary Git history by default. Use storage with suitable access controls and document where the files live.
 
-Predictions can be wrong. Clearly communicate confidence limitations and unsupported conditions. Do not present animal identification as certain when the model has not been validated for that task.
+For important files, record a version and checksum so that users can verify they have the intended data.
+
+## 5. Keep licenses separate
+
+The repository's software license does not automatically apply to datasets, images, pretrained models, or third-party assets. Each resource must follow its own license and attribution requirements.
