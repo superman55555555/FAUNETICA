@@ -88,8 +88,11 @@ def _read_class_names(data_yaml: Path, report: DatasetReport) -> list[str] | Non
         try:
             indexed = {}
             for key, value in names.items():
-                if isinstance(key, bool):
-                    raise ValueError("Boolean class IDs are not valid.")
+                if isinstance(key, bool) or not (
+                    isinstance(key, int)
+                    or (isinstance(key, str) and key.strip().lstrip("-").isdigit())
+                ):
+                    raise ValueError("Class IDs must be integers or integer strings.")
                 class_id = int(key)
                 if class_id in indexed:
                     raise ValueError(f"Duplicate class ID after normalization: {class_id}.")
