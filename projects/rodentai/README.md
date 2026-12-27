@@ -18,7 +18,9 @@ The original dataset has not yet been independently audited in this repository. 
 - Exact image-duplicate detection across train, validation, and test splits.
 - Warnings for missing image-label pairs and orphan labels.
 - Human- and machine-readable audit output, including JSON.
-- Synthetic unit tests and automated Python-version CI checks.
+- Synthetic unit tests and automated Python 3.10–3.15 CI checks.
+- Ruff formatting and lint checks.
+- Wheel/source build checks and an installed CLI smoke test.
 - Starter scripts for Ultralytics training and checkpoint evaluation.
 
 The auditor checks file integrity and annotation format. It cannot judge whether an annotation is semantically correct or whether the dataset represents real-world conditions.
@@ -33,10 +35,11 @@ Install the package and development tools:
 python -m pip install -e ".[dev]"
 ```
 
-Run automated tests:
+Run automated tests and code-quality checks:
 
 ```bash
 pytest
+ruff format --check src tests scripts
 ruff check src tests scripts
 ```
 
