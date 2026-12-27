@@ -6,9 +6,7 @@ from rodentai import cli
 from rodentai.dataset import DatasetReport, Issue
 
 
-def test_audit_cli_writes_json_report(
-    tmp_path: Path, monkeypatch, capsys
-) -> None:
+def test_audit_cli_writes_json_report(tmp_path: Path, monkeypatch, capsys) -> None:
     report = DatasetReport(dataset_root=str(tmp_path))
     monkeypatch.setattr(cli, "audit_yolo_dataset", lambda root, yaml_path: report)
     output = tmp_path / "reports" / "audit.json"
@@ -23,9 +21,7 @@ def test_audit_cli_writes_json_report(
     assert '"passed": true' in capsys.readouterr().out
 
 
-def test_audit_cli_fails_on_errors_by_default(
-    tmp_path: Path, monkeypatch
-) -> None:
+def test_audit_cli_fails_on_errors_by_default(tmp_path: Path, monkeypatch) -> None:
     report = DatasetReport(
         dataset_root=str(tmp_path),
         issues=[Issue("error", "bad_data", "Invalid fixture.")],
@@ -36,9 +32,7 @@ def test_audit_cli_fails_on_errors_by_default(
     assert cli.main() == 1
 
 
-def test_audit_cli_can_fail_on_warnings(
-    tmp_path: Path, monkeypatch
-) -> None:
+def test_audit_cli_can_fail_on_warnings(tmp_path: Path, monkeypatch) -> None:
     report = DatasetReport(
         dataset_root=str(tmp_path),
         issues=[Issue("warning", "review_data", "Review this fixture.")],
