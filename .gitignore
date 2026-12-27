@@ -221,3 +221,32 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# FAUNETICA datasets and generated ML artifacts
+data/raw/
+data/interim/
+data/processed/
+datasets/
+artifacts/
+checkpoints/
+weights/
+models/*.pt
+models/*.pth
+models/*.onnx
+runs/
+wandb/
+mlruns/
+tensorboard/
+
+# Local secrets and configuration
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Local tooling
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
