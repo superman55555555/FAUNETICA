@@ -13,7 +13,7 @@
 
 FAUNETICA is an independent research and engineering initiative exploring computer vision and machine learning for understanding the animal world.
 
-We build toward useful, reproducible tools for animal detection, recognition, and visual research. The lab is organized as a focused monorepo: shared standards at the root, independent research tracks under `projects/`, and evidence-backed experiments throughout.
+We build useful, reproducible tools for animal detection, recognition, and visual research. The lab is organized as a focused monorepo: shared standards at the root, independent research tracks under `projects/`, and evidence-backed experiments throughout.
 
 > **Our standard:** evidence over hype. We publish what has been built and measured, make limitations visible, and treat planned work as planned.
 
@@ -40,22 +40,42 @@ Project names define areas of work; they are not claims of finished or productio
 
 ```text
 FAUNETICA/
-├── .github/                 # Issue and pull-request templates
-├── docs/                    # Lab-wide architecture and standards
-│   └── decisions/           # Architecture decision records
+├── .github/                 # Issue templates, pull requests, and CI
+├── docs/                    # Lab-wide architecture and research standards
 ├── projects/                # Independent research tracks
-│   ├── rodentai/             # First active project
+│   ├── rodentai/             # Package, scripts, configs, tests, and docs
 │   ├── canineai/
 │   ├── felineai/
 │   └── faunavision/
-├── research/                # Cross-project research
+├── research/                # Cross-project literature and benchmarks
 ├── shared/                  # Reusable components, when justified
 ├── tools/                   # Maintainer utilities
 ├── templates/               # Dataset, experiment, model, and ADR templates
 └── examples/                # Reproducible examples
 ```
 
-See [the architecture](docs/ARCHITECTURE.md) for boundaries and design decisions.
+See [the architecture](docs/ARCHITECTURE.md) for repository boundaries and [the roadmap](docs/ROADMAP.md) for planned milestones.
+
+## First working research workflow: RodentAI
+
+RodentAI now includes an initial Python package and working engineering entry points:
+
+- YOLO dataset structure and annotation validator.
+- JSON audit reports and non-zero exit status on validation errors.
+- Config-driven Ultralytics training entry point.
+- Checkpoint evaluation entry point.
+- Synthetic unit tests and a GitHub Actions test workflow.
+
+Start with the [RodentAI guide](projects/rodentai/README.md). The dataset audit can be run with:
+
+```bash
+cd projects/rodentai
+python -m pip install -e ".[dev]"
+pytest
+rodentai audit-dataset --root /path/to/rodent-dataset --json audit-report.json
+```
+
+The starter workflow is implemented, but it has not yet been validated against the original RodentAI dataset in this repository session. No model accuracy or production-readiness claim is made.
 
 ## Research integrity
 
@@ -68,14 +88,6 @@ Every meaningful result should be traceable from its data source and dataset ver
 - Distinguish planned, experimental, validated, and released work.
 
 Read the [research standards](docs/RESEARCH_STANDARDS.md) and [data governance policy](docs/DATA_GOVERNANCE.md).
-
-## Getting started
-
-This repository is currently in an early research and infrastructure stage. Start with the project README relevant to your interest. Executable training and inference workflows will be documented as they are implemented and validated.
-
-## Roadmap
-
-See [docs/ROADMAP.md](docs/ROADMAP.md) for planned milestones. Roadmap items are not complete until verified.
 
 ## Contributing
 
