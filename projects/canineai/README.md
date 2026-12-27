@@ -2,19 +2,26 @@
 
 <sub>FAUNETICA · Animal Intelligence Lab</sub>
 
-CanineAI is the planned FAUNETICA project for canine detection and recognition research.
+**CanineAI is a planned research project focused on finding and understanding dogs in images.** The exact task has not yet been selected.
 
-## Intended scope
+## What the project may investigate
 
-- Define a clear detection and/or classification task.
-- Evaluate coverage across breeds, sizes, poses, coat patterns, and environments.
-- Establish licensing and provenance for every dataset.
-- Report class balance, evaluation methodology, and known limitations.
+- Detecting dogs in photos and video.
+- Understanding how performance changes with dog size, pose, coat, lighting, and background.
+- Deciding whether breed recognition is a separate, justified task.
+
+These are research possibilities, not existing features.
 
 ## Current status
 
-**Planned.** No trained model, validated metrics, or production capability is claimed.
+**Planned.** This repository does not currently provide a CanineAI model, trained weights, or measured accuracy.
 
-## Activation criteria
+## What must be ready before development starts
 
-Start implementation when the task definition, suitable data sources, license review, and evaluation protocol are ready.
+1. A precise task definition.
+2. Suitable datasets with verified licenses and sources.
+3. Clear annotation rules and class definitions.
+4. An evaluation method and a realistic baseline.
+5. A plan for documenting limitations.
+
+Work will begin when these requirements can be met—not simply to make the project folder look active.
