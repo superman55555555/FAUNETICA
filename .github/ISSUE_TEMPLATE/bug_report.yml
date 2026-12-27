@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a reproducible problem in FAUNETICA code or tooling.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Search existing issues first. Do not include secrets, private data, or restricted dataset samples."
+  - type: input
+    id: area
+    attributes:
+      label: Project or component
+      placeholder: RodentAI / shared / tools
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Include environment and relevant versions.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Logs or additional context
+      description: Remove tokens, personal information, and sensitive paths.
