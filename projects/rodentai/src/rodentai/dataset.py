@@ -12,7 +12,7 @@ from typing import Any
 import math
 
 import yaml
-from PIL import Image, UnidentifiedImageError
+from PIL import Image
 
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tif", ".tiff"}
 SPLITS = ("train", "val", "test")
@@ -211,7 +211,7 @@ def audit_yolo_dataset(dataset_root: str | Path,
             try:
                 with Image.open(image) as opened:
                     opened.verify()
-            except (OSError, ValueError, UnidentifiedImageError) as exc:
+            except (OSError, ValueError) as exc:
                 _issue(report, "error", "image_unreadable",
                        f"Image cannot be decoded: {exc}", image)
             try:
