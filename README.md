@@ -1,5 +1,3 @@
-# FAUNETICA
-An independent AI lab building computer vision systems for animal recognition and analysis.
 FAUNETICA
 
 Animal Intelligence Lab
