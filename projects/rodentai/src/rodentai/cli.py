@@ -1,21 +1,40 @@
-"""Command-line entry point for RodentAI maintenance utilities."""
-
+"""Command-line entry point for RodentAI dataset maintenance utilities."""
 from __future__ import annotations
 
 import argparse
 import json
 from pathlib import Path
-from .dataset import audit_yolo_dataset
+
+from rodentai.dataset import audit_yolo_dataset
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="rodentai", description="RodentAI dataset and model utilities.")
+    parser = argparse.ArgumentParser(
+        prog="rodentai",
+        description="Audit RodentAI datasets and produce machine-readable reports.",
+    )
     commands = parser.add_subparsers(dest="command", required=True)
 
-    audit = commands.add_parser("audit-dataset", help="Validate YOLO dataset structure and labels.")
-    audit.add_argument("--root", required=True, type=Path, help="Dataset root containing images/ and labels/.")
-    audit.add_argument("--yaml", type=Path, default=None, help="Dataset YAML path (default: ROOT/data.yaml).")
-    audit.add_argument("--json", dest="json_path", type=Path, default=None, help="Optional JSON report output path.")
+    audit = commands.add_parser(
+        "audit-dataset",
+        help="Validate dataset folders, image files, labels, and split leakage.",
+    )
+    audit.add_argument(
+        "--root", required=True, type=Path,
+        help="Dataset root containing images/ and labels/.",
+    )
+    audit.add_argument(
+        "--yaml", type=Path, default=None,
+        help="Dataset YAML path (default: ROOT/data.yaml).",
+    )
+    audit.add_argument(
+        "--json", dest="json_path", type=Path, default=None,
+        help="Optional path for a JSON report.",
+    )
+    audit.add_argument(
+        "--fail-on-warnings", action="store_true",
+        help="Return exit code 1 when warnings are present, as well as errors.",
+    )
     return parser
 
 
@@ -28,7 +47,8 @@ def main() -> int:
         if args.json_path:
             args.json_path.parent.mkdir(parents=True, exist_ok=True)
             args.json_path.write_text(rendered + "\n", encoding="utf-8")
-        return 0 if report.passed else 1
+        failed = not report.passed or (args.fail_on_warnings and report.warnings > 0)
+        return 1 if failed else 0
     return 2
 
 
