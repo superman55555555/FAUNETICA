@@ -12,9 +12,9 @@ This file tracks repository and engineering changes. A tooling or documentation 
 - Added source-distribution validation with Twine, clean wheel installation, dependency consistency checks, and CLI smoke testing.
 - Pinned GitHub Actions to verified full-length upstream commit SHAs.
 - Added job timeouts to keep CI failures bounded and visible.
-- Added regression coverage for bounding boxes extending beyond image boundaries and ambiguous YAML class IDs.
+- Added regression coverage for bounding boxes extending beyond image boundaries, ambiguous YAML class IDs, and duplicate YAML mapping keys.
 - Added weekly Dependabot update checks for Python dependencies and GitHub Actions.
-- Added strict YOLO dataset auditing for image decoding, class-map consistency, annotation values, split structure, and exact cross-split duplicate images.
+- Added strict YOLO dataset auditing for duplicate YAML keys, image decoding, class-map consistency, annotation values, split structure, and exact cross-split duplicate images.
 - Added JSON audit reports and an optional fail-on-warnings mode.
 - Expanded RodentAI synthetic regression tests to 29 cases, including CLI behavior, bounding-box geometry, and dataset-audit edge cases.
 - Added a dedicated dataset-audit guide with commands, exit codes, severity rules, and explicit limitations.
