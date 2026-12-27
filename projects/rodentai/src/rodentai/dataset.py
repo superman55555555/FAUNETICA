@@ -86,13 +86,20 @@ def _read_class_names(data_yaml: Path, report: DatasetReport) -> list[str] | Non
     names = payload.get("names")
     if isinstance(names, dict):
         try:
-            indexed = {int(key): value for key, value in names.items()}
+            indexed = {}
+            for key, value in names.items():
+                if isinstance(key, bool):
+                    raise ValueError("Boolean class IDs are not valid.")
+                class_id = int(key)
+                if class_id in indexed:
+                    raise ValueError(f"Duplicate class ID after normalization: {class_id}.")
+                indexed[class_id] = value
         except (ValueError, TypeError):
             _issue(
                 report,
                 "error",
                 "invalid_class_names",
-                "Class-name keys must be integer IDs.",
+                "Class-name keys must be unique integer IDs.",
                 data_yaml,
             )
             return None
@@ -166,6 +173,20 @@ def _validate_label_file(label_path: Path, class_count: int, report: DatasetRepo
             _issue(report, "error", "non_positive_box",
                    "Bounding-box width and height must be greater than zero.",
                    label_path, line_number)
+        elif (
+            coords[0] - coords[2] / 2 < 0
+            or coords[1] - coords[3] / 2 < 0
+            or coords[0] + coords[2] / 2 > 1
+            or coords[1] + coords[3] / 2 > 1
+        ):
+            _issue(
+                report,
+                "error",
+                "bounding_box_out_of_bounds",
+                "The bounding box must stay entirely inside the normalized image area.",
+                label_path,
+                line_number,
+            )
         objects += 1
     return objects
 
