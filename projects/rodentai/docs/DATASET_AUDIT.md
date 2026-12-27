@@ -62,7 +62,9 @@ Exit codes: `0` means no errors (or no warnings when strict mode is enabled); `1
 - Each non-empty YOLO label row has five numeric values.
 - Class IDs are finite integers within the configured class range.
 - Coordinates and dimensions are finite and normalized to 0..1.
-- Bounding-box width and height are greater than zero.\n- The complete bounding box stays within the normalized image boundaries (0..1).\n- YAML class IDs remain unique after integer normalization; ambiguous keys are rejected.
+- Bounding-box width and height are greater than zero.
+- The complete bounding box stays within the normalized image boundaries (0..1).
+- YAML class IDs remain unique after integer normalization; ambiguous keys are rejected.
 - Exact duplicate image bytes are not shared across train, validation, and test.
 - Missing image-label pairs and orphan label files are reported.
 
