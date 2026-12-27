@@ -3,6 +3,7 @@
 The audit checks dataset structure, YAML class definitions, image readability,
 label syntax, and exact image duplicates across data splits. It never edits data.
 """
+
 from __future__ import annotations
 
 import math
@@ -99,8 +100,14 @@ class DatasetReport:
         }
 
 
-def _issue(report: DatasetReport, severity: str, code: str, message: str,
-           path: Path | None = None, line: int | None = None) -> None:
+def _issue(
+    report: DatasetReport,
+    severity: str,
+    code: str,
+    message: str,
+    path: Path | None = None,
+    line: int | None = None,
+) -> None:
     report.issues.append(Issue(severity, code, message, str(path) if path else None, line))
 
 
@@ -171,19 +178,31 @@ def _read_class_names(data_yaml: Path, report: DatasetReport) -> list[str] | Non
             return None
         names = [indexed[index] for index in range(len(indexed))]
 
-    if not isinstance(names, list) or not names or not all(
-        isinstance(name, str) and name.strip() for name in names
+    if (
+        not isinstance(names, list)
+        or not names
+        or not all(isinstance(name, str) and name.strip() for name in names)
     ):
-        _issue(report, "error", "invalid_class_names",
-               "'names' must be a non-empty list of non-empty strings.", data_yaml)
+        _issue(
+            report,
+            "error",
+            "invalid_class_names",
+            "'names' must be a non-empty list of non-empty strings.",
+            data_yaml,
+        )
         return None
 
     declared = payload.get("nc")
     if declared is not None and (
         isinstance(declared, bool) or not isinstance(declared, int) or declared != len(names)
     ):
-        _issue(report, "error", "class_count_mismatch",
-               f"'nc' must equal the {len(names)} entries in 'names'.", data_yaml)
+        _issue(
+            report,
+            "error",
+            "class_count_mismatch",
+            f"'nc' must equal the {len(names)} entries in 'names'.",
+            data_yaml,
+        )
         return None
     return names
 
@@ -202,34 +221,66 @@ def _validate_label_file(label_path: Path, class_count: int, report: DatasetRepo
             continue
         parts = line.split()
         if len(parts) != 5:
-            _issue(report, "error", "invalid_column_count",
-                   "Expected 5 values: class_id x_center y_center width height.",
-                   label_path, line_number)
+            _issue(
+                report,
+                "error",
+                "invalid_column_count",
+                "Expected 5 values: class_id x_center y_center width height.",
+                label_path,
+                line_number,
+            )
             continue
         try:
             values = [float(part) for part in parts]
         except ValueError:
-            _issue(report, "error", "non_numeric_value",
-                   "Every label value must be numeric.", label_path, line_number)
+            _issue(
+                report,
+                "error",
+                "non_numeric_value",
+                "Every label value must be numeric.",
+                label_path,
+                line_number,
+            )
             continue
 
         class_value, *coords = values
         if not math.isfinite(class_value) or not class_value.is_integer():
-            _issue(report, "error", "non_integer_class",
-                   "Class ID must be a finite integer.", label_path, line_number)
+            _issue(
+                report,
+                "error",
+                "non_integer_class",
+                "Class ID must be a finite integer.",
+                label_path,
+                line_number,
+            )
         elif not 0 <= int(class_value) < class_count:
-            _issue(report, "error", "class_id_out_of_range",
-                   f"Class ID must be in the range 0..{class_count - 1}.",
-                   label_path, line_number)
+            _issue(
+                report,
+                "error",
+                "class_id_out_of_range",
+                f"Class ID must be in the range 0..{class_count - 1}.",
+                label_path,
+                line_number,
+            )
 
         if not all(math.isfinite(value) and 0.0 <= value <= 1.0 for value in coords):
-            _issue(report, "error", "coordinate_out_of_range",
-                   "Coordinates and dimensions must be finite and between 0 and 1.",
-                   label_path, line_number)
+            _issue(
+                report,
+                "error",
+                "coordinate_out_of_range",
+                "Coordinates and dimensions must be finite and between 0 and 1.",
+                label_path,
+                line_number,
+            )
         elif coords[2] <= 0 or coords[3] <= 0:
-            _issue(report, "error", "non_positive_box",
-                   "Bounding-box width and height must be greater than zero.",
-                   label_path, line_number)
+            _issue(
+                report,
+                "error",
+                "non_positive_box",
+                "Bounding-box width and height must be greater than zero.",
+                label_path,
+                line_number,
+            )
         elif (
             coords[0] - coords[2] / 2 < 0
             or coords[1] - coords[3] / 2 < 0
@@ -256,21 +307,27 @@ def _image_digest(path: Path) -> str:
     return digest.hexdigest()
 
 
-def audit_yolo_dataset(dataset_root: str | Path,
-                       data_yaml: str | Path | None = None) -> DatasetReport:
+def audit_yolo_dataset(
+    dataset_root: str | Path, data_yaml: str | Path | None = None
+) -> DatasetReport:
     """Audit the expected images/{train,val,test} and labels/{train,val,test} layout."""
     root = Path(dataset_root).expanduser().resolve()
     report = DatasetReport(dataset_root=str(root))
     if not root.is_dir():
-        _issue(report, "error", "dataset_root_missing",
-               "Dataset root directory does not exist.", root)
+        _issue(
+            report, "error", "dataset_root_missing", "Dataset root directory does not exist.", root
+        )
         return report
 
     yaml_path = Path(data_yaml).expanduser().resolve() if data_yaml else root / "data.yaml"
     if not yaml_path.is_file():
-        _issue(report, "error", "dataset_yaml_missing",
-               "Dataset YAML does not exist; pass --yaml or place data.yaml in the root.",
-               yaml_path)
+        _issue(
+            report,
+            "error",
+            "dataset_yaml_missing",
+            "Dataset YAML does not exist; pass --yaml or place data.yaml in the root.",
+            yaml_path,
+        )
         return report
 
     class_names = _read_class_names(yaml_path, report)
@@ -285,20 +342,32 @@ def audit_yolo_dataset(dataset_root: str | Path,
 
         if not image_dir.is_dir() or not label_dir.is_dir():
             severity = "error" if required else "warning"
-            _issue(report, severity, "split_directory_missing",
-                   f"Both images/{split} and labels/{split} directories are expected.", root)
+            _issue(
+                report,
+                severity,
+                "split_directory_missing",
+                f"Both images/{split} and labels/{split} directories are expected.",
+                root,
+            )
             report.splits[split] = {"images": 0, "labels": 0, "objects": 0}
             continue
 
-        images = sorted(p for p in image_dir.rglob("*")
-                        if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES)
+        images = sorted(
+            p for p in image_dir.rglob("*") if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES
+        )
         labels = sorted(label_dir.rglob("*.txt"))
         if not images:
-            _issue(report, "error" if required else "warning", "split_empty",
-                   f"No supported images found in images/{split}.", image_dir)
+            _issue(
+                report,
+                "error" if required else "warning",
+                "split_empty",
+                f"No supported images found in images/{split}.",
+                image_dir,
+            )
 
-        expected_labels = {_image_to_label(image, image_dir, label_dir).resolve()
-                           for image in images}
+        expected_labels = {
+            _image_to_label(image, image_dir, label_dir).resolve() for image in images
+        }
         objects = 0
 
         for image in images:
@@ -307,34 +376,47 @@ def audit_yolo_dataset(dataset_root: str | Path,
                 with Image.open(image) as opened:
                     opened.load()
             except (OSError, ValueError) as exc:
-                _issue(report, "error", "image_unreadable",
-                       f"Image cannot be decoded: {exc}", image)
+                _issue(
+                    report, "error", "image_unreadable", f"Image cannot be decoded: {exc}", image
+                )
             try:
                 digest = _image_digest(image)
                 if digest in digests and digests[digest][0] != split:
                     previous_split, previous_path = digests[digest]
-                    _issue(report, "error", "duplicate_across_splits",
-                           f"Exact duplicate also exists in {previous_split}: {previous_path}.",
-                           image)
+                    _issue(
+                        report,
+                        "error",
+                        "duplicate_across_splits",
+                        f"Exact duplicate also exists in {previous_split}: {previous_path}.",
+                        image,
+                    )
                 else:
                     digests[digest] = (split, image)
             except OSError as exc:
-                _issue(report, "error", "image_read_failed",
-                       f"Cannot read image bytes: {exc}", image)
+                _issue(
+                    report, "error", "image_read_failed", f"Cannot read image bytes: {exc}", image
+                )
 
             if not label_path.is_file():
-                _issue(report, "warning", "image_without_label",
-                       "No matching label; confirm this is an intentional negative sample.",
-                       image)
+                _issue(
+                    report,
+                    "warning",
+                    "image_without_label",
+                    "No matching label; confirm this is an intentional negative sample.",
+                    image,
+                )
             else:
                 objects += _validate_label_file(label_path, len(class_names), report)
 
         for label in labels:
             if label.resolve() not in expected_labels:
-                _issue(report, "warning", "label_without_image",
-                       "Label file has no matching image.", label)
+                _issue(
+                    report,
+                    "warning",
+                    "label_without_image",
+                    "Label file has no matching image.",
+                    label,
+                )
 
-        report.splits[split] = {
-            "images": len(images), "labels": len(labels), "objects": objects
-        }
+        report.splits[split] = {"images": len(images), "labels": len(labels), "objects": objects}
     return report
