@@ -5,102 +5,87 @@
   <em>Building AI that understands the animal world.</em>
 </p>
 
-<p align="center">
-  <strong>Computer Vision · Machine Learning · Animal Research</strong>
-</p>
+<p align="center">Computer Vision · Machine Learning · Animal Research</p>
 
 ---
 
-FAUNETICA is an independent research and engineering initiative exploring computer vision and machine learning for understanding the animal world.
+**FAUNETICA is an independent research project exploring how computer vision can help detect and study animals.** We build software, test ideas, and publish results with clear explanations of what has—and has not—been proven.
 
-We build useful, reproducible tools for animal detection, recognition, and visual research. The lab is organized as a focused monorepo: shared standards at the root, independent research tracks under `projects/`, and evidence-backed experiments throughout.
+Our rule is simple: **show the evidence, explain the limits, never promise what has not been built.**
 
-> **Our standard:** evidence over hype. We publish what has been built and measured, make limitations visible, and treat planned work as planned.
+## Projects
 
-## Research projects
-
-| Project | Focus | Status |
+| Project | What it studies | Current status |
 |---|---|---|
-| 🐭 [RodentAI](projects/rodentai/README.md) | Rodent detection and recognition | **Active first project** |
-| 🐶 [CanineAI](projects/canineai/README.md) | Canine detection and recognition | Planned |
-| 🐱 [FelineAI](projects/felineai/README.md) | Feline detection and recognition | Planned |
-| 🧬 [FaunaVision](projects/faunavision/README.md) | General animal-vision research | Long-term direction |
+| 🐭 [RodentAI](projects/rodentai/README.md) | Detecting rodents in images | **Active first project** |
+| 🐶 [CanineAI](projects/canineai/README.md) | Dog detection and recognition | Planned |
+| 🐱 [FelineAI](projects/felineai/README.md) | Cat detection and recognition | Planned |
+| 🧬 [FaunaVision](projects/faunavision/README.md) | Research into computer vision across animal groups | Long-term research direction |
 
-Project names define areas of work; they are not claims of finished or production-ready models.
+These names describe areas of research. They do not mean that finished or production-ready AI models are available.
 
-## What we work on
+## What exists today?
 
-- Computer vision and object detection
-- Dataset quality, annotation, and governance
-- Model training, evaluation, and error analysis
-- Reproducible machine-learning experiments
-- Animal-focused visual recognition research
+The first working engineering tools are being developed in RodentAI:
 
-## Repository map
+- A tool that checks whether a YOLO-format dataset is structured correctly.
+- Checks for missing image/label pairs and invalid bounding-box annotations.
+- A command that can save an audit report as JSON.
+- Starter scripts for model training and evaluation.
+- Automated tests for common dataset-format errors.
+
+**Important:** these tools have not yet been independently verified against the original RodentAI dataset in this repository session. No model accuracy, real-world reliability, or production readiness is claimed.
+
+## Start here
+
+- New to FAUNETICA? Read this page, then [our vision](docs/VISION.md).
+- Want to understand how the repository is organized? Read [the architecture](docs/ARCHITECTURE.md).
+- Want to see what is planned next? Open [the roadmap](docs/ROADMAP.md).
+- Want to work on the first project? Follow the [RodentAI guide](projects/rodentai/README.md).
+- Want to contribute? Read [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Repository layout
 
 ```text
 FAUNETICA/
-├── .github/                 # Issue templates, pull requests, and CI
-├── docs/                    # Lab-wide architecture and research standards
-├── projects/                # Independent research tracks
-│   ├── rodentai/             # Package, scripts, configs, tests, and docs
-│   ├── canineai/
-│   ├── felineai/
-│   └── faunavision/
-├── research/                # Cross-project literature and benchmarks
-├── shared/                  # Reusable components, when justified
-├── tools/                   # Maintainer utilities
-├── templates/               # Dataset, experiment, model, and ADR templates
-└── examples/                # Reproducible examples
+├── .github/       GitHub issue templates and automated checks
+├── docs/          Lab-wide documentation and research rules
+├── projects/      RodentAI, CanineAI, FelineAI, and FaunaVision
+├── research/      Research notes and benchmark methodology
+├── templates/     Templates for documenting datasets and experiments
+└── README.md      Project homepage
 ```
 
-See [the architecture](docs/ARCHITECTURE.md) for repository boundaries and [the roadmap](docs/ROADMAP.md) for planned milestones.
+Only directories with a current purpose are maintained. Project-specific code and instructions live inside that project's folder.
 
-## First working research workflow: RodentAI
+## How we work
 
-RodentAI now includes an initial Python package and working engineering entry points:
+1. **Understand the data.** Find its source, license, limitations, and annotation rules.
+2. **Check its quality.** Inspect labels, duplicates, and possible overlap between data splits.
+3. **Build a baseline.** Keep the training setup and code version reproducible.
+4. **Test honestly.** Evaluate on data that was not used to tune the model.
+5. **Explain the result.** Publish metrics, examples of failures, and known limitations.
+6. **Release carefully.** Provide clear usage instructions and licensing information.
 
-- YOLO dataset structure and annotation validator.
-- JSON audit reports and non-zero exit status on validation errors.
-- Config-driven Ultralytics training entry point.
-- Checkpoint evaluation entry point.
-- Synthetic unit tests and a GitHub Actions test workflow.
-
-Start with the [RodentAI guide](projects/rodentai/README.md). The dataset audit can be run with:
-
-```bash
-cd projects/rodentai
-python -m pip install -e ".[dev]"
-pytest
-rodentai audit-dataset --root /path/to/rodent-dataset --json audit-report.json
-```
-
-The starter workflow is implemented, but it has not yet been validated against the original RodentAI dataset in this repository session. No model accuracy or production-readiness claim is made.
+A passing software test does not prove that an AI model is accurate. A good-looking demo does not prove that it works reliably in the real world.
 
 ## Research integrity
 
-Every meaningful result should be traceable from its data source and dataset version through training configuration, evaluation, and released artifact.
+- Dataset sources, licenses, and restrictions must be documented.
+- Training, validation, and test data must be kept separate.
+- Metrics must include enough context to be understood and reproduced.
+- Private data, credentials, and unlicensed material must not be published.
+- Planned work must never be presented as an existing feature.
 
-- Keep train, validation, and test data separate.
-- Report metrics with their dataset, split, thresholds, and evaluation method.
-- Track dataset provenance, licenses, and known limitations.
-- Do not commit secrets, restricted data, or large model artifacts.
-- Distinguish planned, experimental, validated, and released work.
-
-Read the [research standards](docs/RESEARCH_STANDARDS.md) and [data governance policy](docs/DATA_GOVERNANCE.md).
+Read our [research standards](docs/RESEARCH_STANDARDS.md) and [data governance rules](docs/DATA_GOVERNANCE.md).
 
 ## Contributing
 
-Contributions are welcome when they improve the research, engineering, documentation, or reproducibility of the project.
-
-- [Contributing guide](CONTRIBUTING.md)
-- [Code of Conduct](CODE_OF_CONDUCT.md)
-- [Security policy](SECURITY.md)
-- [Citation information](CITATION.cff)
+Useful contributions include code, tests, documentation, dataset-quality work, and careful research. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Please do not upload private or restricted animal imagery without checking its permissions first.
 
 ## License
 
-Unless a file or dataset states otherwise, repository software and documentation are provided under the [MIT License](LICENSE). Dataset and third-party asset licenses remain separate and must be respected.
+Repository software and documentation are provided under the [MIT License](LICENSE), unless a file says otherwise. **Datasets, images, pretrained weights, and third-party assets may have separate licenses.** The repository license does not grant rights to those materials.
 
 ---
 
