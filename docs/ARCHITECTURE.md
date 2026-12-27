@@ -49,8 +49,6 @@ Do not move code there just because it might be useful one day. First, at least 
 
 ## 6. Project maturity
 
-Use these terms consistently:
-
 - **Planned:** an idea or defined scope; implementation is not available.
 - **In development:** implementation work is underway.
 - **Experimental:** a prototype or run exists, but reliability is not established.
