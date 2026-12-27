@@ -1,12 +1,9 @@
 # RodentAI Documentation
 
-This directory contains project-specific specifications and evaluation records.
+Use these documents in the order that matches your task:
 
-Planned documents include:
-- Task definition and supported classes.
-- Dataset card and version history.
-- Annotation conventions.
-- Evaluation protocol and error taxonomy.
-- Inference interface and deployment notes.
+- [Dataset Audit](DATASET_AUDIT.md) — what the automated checker verifies, how to run it, and what it cannot prove.
+- [Dataset Protocol](DATASET_PROTOCOL.md) — evidence and manual checks required before training or publishing results.
+- [Experiment Workflow](EXPERIMENT_WORKFLOW.md) — how to audit data, train a baseline, evaluate it, and record results.
 
-Shared research rules live in [FAUNETICA research standards](../../../docs/RESEARCH_STANDARDS.md). Add project documents when their content is available and reviewed.
+The shared [FAUNETICA research standards](../../../docs/RESEARCH_STANDARDS.md) apply to all experiments. Add new project documents only when there is reviewed content to support them.
