@@ -20,7 +20,7 @@ Our rule is simple: **show the evidence, explain the limits, never promise what 
 | 🐭 [RodentAI](projects/rodentai/README.md) | Detecting rodents in images | **Active first project** |
 | 🐶 [CanineAI](projects/canineai/README.md) | Dog detection and recognition | Planned |
 | 🐱 [FelineAI](projects/felineai/README.md) | Cat detection and recognition | Planned |
-| 🧬 [FaunaVision](projects/faunavision/README.md) | Research into computer vision across animal groups | Long-term research direction |
+| 🧬 [FaunaVision](projects/faunavision/README.md) | Computer vision across animal groups | Long-term research direction |
 
 These names describe areas of research. They do not mean that finished or production-ready AI models are available.
 
@@ -56,16 +56,14 @@ FAUNETICA/
 └── README.md      Project homepage
 ```
 
-Only directories with a current purpose are maintained. Project-specific code and instructions live inside that project's folder.
-
 ## How we work
 
-1. **Understand the data.** Find its source, license, limitations, and annotation rules.
-2. **Check its quality.** Inspect labels, duplicates, and possible overlap between data splits.
-3. **Build a baseline.** Keep the training setup and code version reproducible.
-4. **Test honestly.** Evaluate on data that was not used to tune the model.
-5. **Explain the result.** Publish metrics, examples of failures, and known limitations.
-6. **Release carefully.** Provide clear usage instructions and licensing information.
+1. Understand the data: its source, license, limitations, and annotation rules.
+2. Check quality: labels, duplicates, and possible overlap between data splits.
+3. Build a reproducible baseline.
+4. Test on data that was not used to tune the model.
+5. Explain results, failures, and known limitations.
+6. Release only when evaluation, licensing, and documentation are ready.
 
 A passing software test does not prove that an AI model is accurate. A good-looking demo does not prove that it works reliably in the real world.
 
@@ -81,7 +79,7 @@ Read our [research standards](docs/RESEARCH_STANDARDS.md) and [data governance r
 
 ## Contributing
 
-Useful contributions include code, tests, documentation, dataset-quality work, and careful research. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Please do not upload private or restricted animal imagery without checking its permissions first.
+Useful contributions include code, tests, documentation, dataset-quality work, and careful research. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Do not upload private or restricted animal imagery without checking its permissions first.
 
 ## License
 
