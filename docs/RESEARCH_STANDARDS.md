@@ -5,15 +5,14 @@ These rules help readers understand whether a result is trustworthy and whether 
 ## 1. Record every meaningful experiment
 
 An experiment record should include:
-
-- What question the experiment tries to answer.
-- Which dataset and exact version were used.
-- Which data split was used.
+- The question the experiment tries to answer.
+- The dataset and exact version.
+- The data split used.
 - The code revision and complete training settings.
 - Model architecture and pretrained weights, if any.
 - Software environment, hardware, and random seed where relevant.
 - How training was run and when it stopped.
-- Which evaluation script and metrics were used.
+- The evaluation script and metrics.
 - Results, failure examples, limitations, and reproduction steps.
 
 If these details are missing, describe the result as exploratory—not reproducible or validated.
@@ -31,7 +30,6 @@ Check for duplicate and near-duplicate images across splits. Otherwise, a model 
 ## 3. Report metrics with context
 
 For object detection, report relevant measures such as:
-
 - Precision: how many predicted detections were correct.
 - Recall: how many real objects the model found.
 - mAP: a summary of detection quality across confidence and overlap criteria.
@@ -50,9 +48,4 @@ A single overall score can hide important weaknesses.
 
 Do not claim that a model recognizes every animal, breed, or species based on a narrow dataset. Do not call a model validated because its code tests pass or a demo looks convincing.
 
-Clearly separate:
-- an idea or hypothesis;
-- an early experiment;
-- a measured result;
-- an independently evaluated result;
-- a released model with documented limitations.
+Clearly separate an idea, an early experiment, a measured result, an independently evaluated result, and a released model with documented limitations.
