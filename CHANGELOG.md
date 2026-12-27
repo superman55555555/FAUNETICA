@@ -7,14 +7,17 @@ This file tracks repository and engineering changes. A tooling or documentation 
 ## [Unreleased]
 
 ### Added
+- Expanded the RodentAI CI matrix to Python 3.10–3.15 while preserving the declared Python 3.10 minimum.
+- Added Ruff formatting enforcement alongside linting.
+- Added source-distribution validation with Twine, clean wheel installation, dependency consistency checks, and CLI smoke testing.
+- Pinned GitHub Actions to verified full-length upstream commit SHAs.
+- Added job timeouts to keep CI failures bounded and visible.
 - Added regression coverage for bounding boxes extending beyond image boundaries and ambiguous YAML class IDs.
-- Added a wheel-build and installed-CLI smoke test to GitHub Actions.
 - Added weekly Dependabot update checks for Python dependencies and GitHub Actions.
 - Added strict YOLO dataset auditing for image decoding, class-map consistency, annotation values, split structure, and exact cross-split duplicate images.
 - Added JSON audit reports and an optional fail-on-warnings mode.
 - Expanded RodentAI synthetic regression tests to 29 cases, including CLI behavior, bounding-box geometry, and dataset-audit edge cases.
 - Added a dedicated dataset-audit guide with commands, exit codes, severity rules, and explicit limitations.
-- Added a Python 3.10/3.11/3.12 CI matrix with Ruff linting and pytest coverage reporting with an enforced 80% minimum.
 - Training and evaluation scripts now run the dataset audit before starting a model operation.
 
 ### Changed
