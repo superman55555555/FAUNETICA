@@ -1,4 +1,5 @@
 """Evaluate a trained Ultralytics YOLO checkpoint after auditing its dataset."""
+
 from __future__ import annotations
 
 import argparse
