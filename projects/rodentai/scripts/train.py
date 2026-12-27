@@ -2,6 +2,7 @@
 
 The script audits the dataset before training and refuses to start on audit errors.
 """
+
 from __future__ import annotations
 
 import argparse
