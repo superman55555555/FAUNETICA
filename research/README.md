@@ -1,13 +1,9 @@
 # Research
 
-Cross-project research notes, literature reviews, benchmark methodology, and reproducibility references belong here.
+This directory is reserved for research material that genuinely applies across more than one FAUNETICA project.
 
-## Organization
+There are no cross-project literature reviews or benchmark reports published here yet. Do not treat this directory as evidence that those studies have been completed.
 
-- `literature/` — concise literature notes with bibliographic references.
-- `benchmarks/` — benchmark definitions and comparison methodology.
-- `notes/` — cross-project research questions and synthesis.
+When reviewed material exists, add it with clear sources, dates, scope, and limitations. Keep project-specific protocols and experiment records under `projects/<project>/`.
 
-Project-specific experiments belong under `projects/<project>/experiments/`.
-
-Use the shared [research standards](../docs/RESEARCH_STANDARDS.md) and [experiment record template](../templates/experiment-record.md). Clearly distinguish published evidence, internal observations, and hypotheses.
+Follow the shared [research standards](../docs/RESEARCH_STANDARDS.md) and use the [experiment record template](../templates/experiment-record.md). Clearly distinguish published evidence, internal observations, and hypotheses.
