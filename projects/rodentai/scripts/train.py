@@ -41,7 +41,10 @@ def main() -> int:
             f"Dataset audit failed with {report.errors} error(s); training was not started."
         )
     if report.warnings:
-        print(f"Dataset audit reported {report.warnings} warning(s); review them before interpreting results.")
+        print(
+            f"Dataset audit reported {report.warnings} warning(s); "
+            "review them before interpreting results."
+        )
 
     try:
         from ultralytics import YOLO
