@@ -29,7 +29,7 @@ These names describe areas of research. They do not mean that finished or produc
 The first working engineering tools are being developed in RodentAI:
 
 - A tool that checks whether a YOLO-format dataset is structured correctly.
-- Checks for missing image/label pairs and invalid bounding-box annotations.
+- Checks for missing image/label pairs, invalid class maps, and bounding boxes outside image boundaries.
 - A command that can save an audit report as JSON.
 - Starter scripts for model training and evaluation.
 - Automated tests for common dataset-format errors.
