@@ -21,6 +21,7 @@ The original dataset has not yet been independently audited in this repository. 
 - Synthetic unit tests and automated Python 3.10–3.15 CI checks.
 - Ruff formatting and lint checks.
 - Wheel/source build checks and an installed CLI smoke test.
+- Windows and macOS smoke tests, Bandit static scanning, and pip-audit dependency checks.
 - Starter scripts for Ultralytics training and checkpoint evaluation.
 
 The auditor checks file integrity and annotation format. It cannot judge whether an annotation is semantically correct or whether the dataset represents real-world conditions.

@@ -117,10 +117,11 @@ def _image_to_label(image: Path, image_dir: Path, label_dir: Path) -> Path:
 
 def _read_class_names(data_yaml: Path, report: DatasetReport) -> list[str] | None:
     try:
-        payload = yaml.load(
-            data_yaml.read_text(encoding="utf-8"),
-            Loader=_UniqueKeyLoader,
-        )
+        loader = _UniqueKeyLoader(data_yaml.read_text(encoding="utf-8"))
+        try:
+            payload = loader.get_single_data()
+        finally:
+            loader.dispose()
     except DuplicateKeyError as exc:
         _issue(
             report,

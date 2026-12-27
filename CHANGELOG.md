@@ -7,6 +7,9 @@ This file tracks repository and engineering changes. A tooling or documentation 
 ## [Unreleased]
 
 ### Added
+- Added Windows and macOS compatibility smoke tests on Python 3.12, alongside the six-version Linux matrix.
+- Added Bandit static security scanning and pip-audit dependency vulnerability checks.
+- Pinned the Ruff formatter/linter to 0.17.8 so formatting does not drift with unreviewed upstream releases.
 - Expanded the RodentAI CI matrix to Python 3.10–3.15 while preserving the declared Python 3.10 minimum.
 - Added Ruff formatting enforcement alongside linting.
 - Added source-distribution validation with Twine, clean wheel installation, dependency consistency checks, and CLI smoke testing.
