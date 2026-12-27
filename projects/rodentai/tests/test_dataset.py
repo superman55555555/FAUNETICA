@@ -221,6 +221,7 @@ def test_invalid_yaml_encoding_is_reported(tmp_path: Path) -> None:
     report = audit_yolo_dataset(tmp_path)
     assert any(issue.code == "yaml_read_failed" for issue in report.issues)
 
+
 def test_bounding_box_outside_image_is_rejected(tmp_path: Path) -> None:
     make_dataset(tmp_path)
     make_readable_images(tmp_path)
