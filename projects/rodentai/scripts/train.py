@@ -1,7 +1,6 @@
 """Run a configured Ultralytics YOLO training experiment.
 
-Install optional training dependencies with: pip install -e ".[train]"
-Audit the dataset and document its provenance before training.
+The script audits the dataset before training and refuses to start on audit errors.
 """
 from __future__ import annotations
 
@@ -9,6 +8,8 @@ import argparse
 from pathlib import Path
 
 import yaml
+
+from rodentai.dataset import audit_yolo_dataset
 
 
 def main() -> int:
@@ -29,9 +30,18 @@ def main() -> int:
     if missing:
         raise SystemExit(f"Missing training settings: {', '.join(missing)}")
 
-    data_path = Path(config["data"]).expanduser()
+    data_path = Path(config["data"]).expanduser().resolve()
     if not data_path.is_file():
         raise SystemExit(f"Dataset YAML does not exist: {data_path}")
+
+    report = audit_yolo_dataset(data_path.parent, data_path)
+    print(yaml.safe_dump(report.to_dict(), sort_keys=False, allow_unicode=True))
+    if not report.passed:
+        raise SystemExit(
+            f"Dataset audit failed with {report.errors} error(s); training was not started."
+        )
+    if report.warnings:
+        print(f"Dataset audit reported {report.warnings} warning(s); review them before interpreting results.")
 
     try:
         from ultralytics import YOLO
