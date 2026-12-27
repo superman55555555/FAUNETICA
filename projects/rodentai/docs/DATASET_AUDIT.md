@@ -55,7 +55,7 @@ Exit codes: `0` means no errors (or no warnings when strict mode is enabled); `1
 ## What is checked
 
 - Dataset root and YAML file exist and can be read.
-- `names` is a non-empty list, or a mapping with contiguous class IDs starting at zero.
+- YAML mappings reject duplicate keys instead of silently overwriting earlier values.\n- `names` is a non-empty list, or a mapping with contiguous class IDs starting at zero.
 - If `nc` is present, it matches the number of class names.
 - Required train/validation image and label directories exist and contain images.
 - Supported image files can be decoded by Pillow.
