@@ -1,4 +1,4 @@
-"""Command-line entry point for RodentAI dataset maintenance utilities."""
+"""Command-line entry point for RodentAI maintenance utilities."""
 from __future__ import annotations
 
 import argparse
@@ -11,28 +11,36 @@ from rodentai.dataset import audit_yolo_dataset
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="rodentai",
-        description="Audit RodentAI datasets and produce machine-readable reports.",
+        description="RodentAI dataset and model utilities.",
     )
     commands = parser.add_subparsers(dest="command", required=True)
 
     audit = commands.add_parser(
         "audit-dataset",
-        help="Validate dataset folders, image files, labels, and split leakage.",
+        help="Validate YOLO dataset structure and labels.",
     )
     audit.add_argument(
-        "--root", required=True, type=Path,
+        "--root",
+        required=True,
+        type=Path,
         help="Dataset root containing images/ and labels/.",
     )
     audit.add_argument(
-        "--yaml", type=Path, default=None,
+        "--yaml",
+        type=Path,
+        default=None,
         help="Dataset YAML path (default: ROOT/data.yaml).",
     )
     audit.add_argument(
-        "--json", dest="json_path", type=Path, default=None,
-        help="Optional path for a JSON report.",
+        "--json",
+        dest="json_path",
+        type=Path,
+        default=None,
+        help="Optional JSON report output path.",
     )
     audit.add_argument(
-        "--fail-on-warnings", action="store_true",
+        "--fail-on-warnings",
+        action="store_true",
         help="Return exit code 1 when warnings are present, as well as errors.",
     )
     return parser
