@@ -2,19 +2,26 @@
 
 <sub>FAUNETICA · Animal Intelligence Lab</sub>
 
-FelineAI is the planned FAUNETICA project for feline detection and recognition research.
+**FelineAI is a planned research project focused on finding and understanding cats in images.** Its exact task and dataset have not yet been established.
 
-## Intended scope
+## What the project may investigate
 
-- Define a clear detection and/or classification task.
-- Evaluate coverage across coat patterns, poses, lighting, occlusion, and environments.
-- Establish licensing and provenance for every dataset.
-- Report class balance, evaluation methodology, and known limitations.
+- Detecting cats in photos and video.
+- Testing different poses, coat patterns, lighting, distances, and backgrounds.
+- Evaluating whether more detailed classification is useful and supported by the data.
+
+These are possible research directions, not available features.
 
 ## Current status
 
-**Planned.** No trained model, validated metrics, or production capability is claimed.
+**Planned.** No FelineAI model, trained weights, or measured accuracy is currently provided by this repository.
 
-## Activation criteria
+## What must be ready before development starts
 
-Start implementation when the task definition, suitable data sources, license review, and evaluation protocol are ready.
+1. A precise task definition.
+2. Suitable datasets with verified sources and licenses.
+3. Consistent annotation rules.
+4. A fair evaluation protocol.
+5. A clear plan for reporting errors and limitations.
+
+The project should start when the data and research question are ready.
