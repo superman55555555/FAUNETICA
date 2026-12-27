@@ -2,24 +2,25 @@
 
 All notable repository and project changes are documented here.
 
-This project follows a simple chronological format. Entries describe repository changes and released capabilities separately; a documentation milestone does not imply a trained or validated model.
+This file tracks repository changes. A documentation or tooling update does not, by itself, mean that an AI model has been trained, validated, or released.
 
 ## [Unreleased]
 
 ### Added
-- Established the FAUNETICA monorepo structure and project boundaries.
-- Added lab vision, architecture, roadmap, research standards, and data governance documentation.
-- Added contribution, security, conduct, and citation guidance.
-- Added issue and pull-request templates.
-- Added reusable dataset, experiment, model, and architecture-decision templates.
-- Added initial project documentation for RodentAI, CanineAI, FelineAI, and FaunaVision.
+- Established the FAUNETICA monorepo and clear boundaries between research projects.
+- Added lab vision, architecture, roadmap, research standards, and data-governance guidance.
+- Added contribution, security, conduct, support, and citation guidance.
+- Added reusable templates for dataset, experiment, model, and technical decision records.
+- Added the initial RodentAI dataset validator, command-line interface, training/evaluation entry points, synthetic tests, and GitHub Actions workflow.
 
 ### Changed
-- Reworked the repository homepage to explain the lab, project maturity, research standards, and repository layout.
-- Extended ignore rules for local environments, datasets, model weights, and generated ML artifacts.
+- Rewrote the public homepage and project guides to explain the purpose, current state, and limitations in plain language.
+- Aligned the roadmap with the tools and tests that are actually present.
+- Removed unused placeholder documentation from directories without a current implementation.
+- Clarified that the recorded RodentAI dataset counts are unverified until checked against the actual data.
 
-### Status
-- RodentAI is the first active research track.
-- CanineAI and FelineAI remain planned.
-- FaunaVision remains a long-term research direction.
-- No production-ready model is claimed by this repository foundation.
+### Current project status
+- RodentAI is the first active implementation project; its real dataset and model performance are not yet independently verified.
+- CanineAI and FelineAI are planned research tracks.
+- FaunaVision is a long-term research direction.
+- No production-ready model is claimed.
