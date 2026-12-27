@@ -13,9 +13,9 @@ This roadmap separates completed repository engineering from research outcomes t
 - [x] Image readability, label-format, class-map, and exact cross-split duplicate checks.
 - [x] Synthetic tests for common valid and invalid dataset cases.
 - [x] GitHub Actions compatibility matrix for Python 3.10–3.15.
-- [x] Ruff lint and pytest coverage reporting.\n- [ ] Normalize six legacy Python files and restore the repository-wide Ruff formatting gate ([issue #4](https://github.com/superman55555555/FAUNETICA/issues/4)).
-- [x] Linux Python 3.10–3.15 matrix and Windows/macOS smoke tests.
-- [x] Bandit static security scanning and pip-audit dependency checks.
+- [x] Ruff formatting, lint, and pytest coverage reporting.
+- [x] Linux Python 3.10–3.15 matrix and Windows smoke tests.\n- [ ] macOS smoke tests (current verification run is still queued for the macOS runner).
+- [x] Bandit static security scanning and pip-audit dependency checks (latest run passed).
 - [x] Wheel and source-distribution build, metadata validation, clean wheel installation, dependency check, and CLI smoke test in CI.
 - [x] Weekly dependency update proposals for Python packages and GitHub Actions.
 - [ ] Add release automation after package behavior and versioning stabilize.
