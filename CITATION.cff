@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use FAUNETICA, please cite the repository and the specific project, dataset, or model version used."
+title: "FAUNETICA"
+type: software
+authors:
+  - name: "Animal Intelligence Studio"
+repository-code: "https://github.com/superman55555555/FAUNETICA"
+license: MIT
