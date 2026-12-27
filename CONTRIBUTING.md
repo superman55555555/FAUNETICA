@@ -15,11 +15,12 @@ From `projects/rodentai`:
 
 ```bash
 python -m pip install -e ".[dev]"
+ruff format --check src tests scripts
 ruff check src tests scripts
 pytest --cov=rodentai --cov-report=term-missing
 ```
 
-The CI workflow runs the lint and test suite on Python 3.10, 3.11, and 3.12. A local pass on one interpreter is useful, but the pull request must pass the complete workflow.
+The CI workflow checks Python 3.10–3.15 with Ruff formatting, Ruff lint, and pytest coverage (80% minimum). It also includes Windows and macOS smoke-test jobs, Bandit static analysis, pip-audit dependency scanning, and source/wheel packaging checks. A local pass on one interpreter is useful, but the pull request must pass the complete workflow.
 
 ## What makes a good contribution?
 
@@ -41,7 +42,7 @@ For research changes, record the dataset version, split, configuration, evaluati
 
 - [ ] The change has a clear purpose and a focused scope.
 - [ ] Tests cover new behavior and relevant failure cases.
-- [ ] `ruff check src tests scripts` passes for RodentAI changes.
+- [ ] `ruff format --check src tests scripts` passes for RodentAI changes.\n- [ ] `ruff check src tests scripts` passes for RodentAI changes.
 - [ ] Documentation and examples match the implementation.
 - [ ] No secrets, private data, or unlicensed assets are included.
 - [ ] Research claims are supported by reproducible evidence.
