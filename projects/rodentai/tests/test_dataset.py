@@ -184,7 +184,7 @@ def test_non_integer_class_id_is_rejected(tmp_path: Path) -> None:
 def test_unreadable_label_encoding_is_reported(tmp_path: Path) -> None:
     make_dataset(tmp_path)
     make_readable_images(tmp_path)
-    (tmp_path / "labels/train/sample.txt").write_bytes(b"\\xff")
+    (tmp_path / "labels/train/sample.txt").write_bytes(b"\xff")
     report = audit_yolo_dataset(tmp_path)
     assert any(issue.code == "label_read_failed" for issue in report.issues)
 
@@ -218,6 +218,6 @@ def test_empty_required_split_is_an_error(tmp_path: Path) -> None:
 
 def test_invalid_yaml_encoding_is_reported(tmp_path: Path) -> None:
     make_dataset(tmp_path)
-    (tmp_path / "data.yaml").write_bytes(b"\\xff")
+    (tmp_path / "data.yaml").write_bytes(b"\xff")
     report = audit_yolo_dataset(tmp_path)
     assert any(issue.code == "yaml_read_failed" for issue in report.issues)
