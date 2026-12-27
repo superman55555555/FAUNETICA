@@ -96,7 +96,7 @@ jobs:
       - name: Scan source for common security issues
         run: bandit -q -r src scripts -ll
       - name: Audit installed dependencies
-        run: pip-audit --strict
+        run: pip-audit --strict --skip-editable
 
   package:
     name: Build and smoke-test source and wheel distributions
