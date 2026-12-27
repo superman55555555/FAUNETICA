@@ -239,3 +239,12 @@ def test_duplicate_normalized_class_ids_are_rejected(tmp_path: Path) -> None:
     )
     report = audit_yolo_dataset(tmp_path)
     assert any(issue.code == "invalid_class_names" for issue in report.issues)
+
+
+def test_non_integer_class_map_keys_are_rejected(tmp_path: Path) -> None:
+    make_dataset(tmp_path)
+    (tmp_path / "data.yaml").write_text(
+        "names:\\n  0.5: Mouse\\n", encoding="utf-8"
+    )
+    report = audit_yolo_dataset(tmp_path)
+    assert any(issue.code == "invalid_class_names" for issue in report.issues)
