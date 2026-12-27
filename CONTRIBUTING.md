@@ -42,7 +42,8 @@ For research changes, record the dataset version, split, configuration, evaluati
 
 - [ ] The change has a clear purpose and a focused scope.
 - [ ] Tests cover new behavior and relevant failure cases.
-- [ ] `ruff format --check src tests scripts` passes for RodentAI changes.\n- [ ] `ruff check src tests scripts` passes for RodentAI changes.
+- [ ] `ruff format --check src tests scripts` passes for RodentAI changes.
+- [ ] `ruff check src tests scripts` passes for RodentAI changes.
 - [ ] Documentation and examples match the implementation.
 - [ ] No secrets, private data, or unlicensed assets are included.
 - [ ] Research claims are supported by reproducible evidence.
