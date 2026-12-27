@@ -1,59 +1,74 @@
 # How FAUNETICA Is Organized
 
-This document explains where things belong and why. The goal is to keep the project understandable and easy to maintain.
+This guide explains where work belongs, how projects relate, and which evidence is required before a result can be called validated.
 
-## 1. One lab, separate research projects
+## 1. One lab, separate projects
 
-FAUNETICA is the overall research initiative. Each project has its own purpose and should only contain work that supports that purpose.
+FAUNETICA is the research initiative. Each project owns its task, data protocol, implementation, tests, and experiment records.
 
-| Project | Purpose | Status |
+| Project | Research scope | Status |
 |---|---|---|
-| [RodentAI](../projects/rodentai/README.md) | Rodent detection and recognition | First active project |
+| [RodentAI](../projects/rodentai/README.md) | Rodent detection in images | First active implementation |
 | [CanineAI](../projects/canineai/README.md) | Canine detection and recognition | Planned |
 | [FelineAI](../projects/felineai/README.md) | Feline detection and recognition | Planned |
-| [FaunaVision](../projects/faunavision/README.md) | Research across animal groups | Long-term direction |
+| [FaunaVision](../projects/faunavision/README.md) | Methods spanning animal groups | Long-term direction |
 
-Only RodentAI currently has an implementation workflow in this repository. The other project pages describe intended research, not working products.
+Only RodentAI currently has an implementation workflow. Project names and pages are not evidence that a trained model exists.
 
-## 2. Where to find things
+## 2. Repository map
 
-- `.github/` — issue forms, pull-request guidance, and automated checks.
-- `docs/` — rules and explanations that apply to the whole lab.
-- `projects/<name>/` — code, tests, settings, and instructions for one project.
-- `research/` — research material relevant to more than one project.
-- `templates/` — starting points for dataset, experiment, and model records.
+- `.github/` — issue forms, pull-request guidance, and automated quality checks.
+- `docs/` — lab-wide architecture, research standards, data governance, and roadmap.
+- `projects/<name>/` — project-specific code, tests, configuration, and operating instructions.
+- `research/` — research material shared across projects.
+- `templates/` — consistent records for datasets, experiments, models, and decisions.
 
-A folder is not a feature. We add structure when there is real material to put there, not just to make the repository look bigger.
+Do not create a directory until there is real content or a concrete implementation need for it. A folder is not a feature.
 
-## 3. How a result should be traceable
+## 3. Source-of-truth rules
 
-A model result is meaningful only when someone can follow the evidence behind it:
+- Code and tests define current software behavior.
+- Dataset cards and manifests identify the exact data used.
+- Experiment records connect a result to data, code, settings, and environment.
+- Evaluation reports support model-performance claims.
+- The roadmap describes intended work, not completed functionality.
+- Documentation must be corrected when it disagrees with implementation.
 
-**Data source → dataset version → data split → training settings → code version → training run → evaluation → model file → release.**
+## 4. Traceability of a model result
 
-If an important link is missing, the result must be described as incomplete or exploratory.
+A result should be traceable through this chain:
 
-## 4. Datasets and large files
+**Source and license → dataset version → split manifest → audit report → training configuration → code revision → training run → evaluation → error analysis → model artifact → release record.**
 
-GitHub is for source code and small, useful documentation—not a dumping ground for image collections or model weights.
+If a link is missing, label the result exploratory or incomplete. Do not silently fill gaps with assumptions.
 
-- Keep dataset descriptions, small manifests, and checksums in the repository when safe to publish.
-- Store large datasets and model files in an approved location with controlled access.
-- Record the version, license, source, and checksum for external files.
-- Never upload private data, credentials, or material without permission.
-- Do not assume that the repository's MIT license also covers datasets or third-party assets.
+## 5. Data and artifact storage
 
-## 5. When shared code belongs in `shared/`
+GitHub is for source code, tests, small manifests, and useful documentation—not large image collections or model weights by default.
 
-Do not move code there just because it might be useful one day. First, at least two active projects must need the same behavior. Then extract it only if a stable interface and tests make maintenance easier.
+- Keep safe-to-publish metadata, checksums, and dataset cards in the repository.
+- Store large data and weights in approved storage with appropriate access controls.
+- Record version, source, license, checksum, and retrieval instructions.
+- Never commit credentials, private data, or assets without permission.
+- The repository's MIT license does not automatically cover datasets, images, pretrained weights, or third-party assets.
 
-## 6. Project maturity
+## 6. Shared code
 
-- **Planned:** an idea or defined scope; implementation is not available.
+Do not create a shared package for hypothetical future reuse. Extract common code only when at least two active projects need the same behavior and a stable interface plus tests will reduce maintenance.
+
+## 7. Engineering quality gates
+
+RodentAI's automated workflow checks Python 3.10, 3.11, and 3.12. It runs Ruff lint checks and pytest with coverage reporting. Tests use synthetic fixtures and establish software behavior; they do not audit the original research dataset or validate model performance.
+
+Before a dataset is used for training, run the [RodentAI dataset audit](../projects/rodentai/docs/DATASET_AUDIT.md), inspect examples manually, verify provenance, and check for leakage beyond exact duplicate files.
+
+## 8. Project maturity
+
+- **Planned:** scope or idea exists; implementation is not available.
 - **In development:** implementation work is underway.
 - **Experimental:** a prototype or run exists, but reliability is not established.
 - **Tested:** specified software checks pass for a stated revision.
 - **Validated:** the intended task has been evaluated using an appropriate, documented method.
-- **Released:** a versioned artifact is available with instructions, license information, and limitations.
+- **Released:** a versioned artifact is available with instructions, license information, evaluation evidence, and limitations.
 
 Passing CI means the tested code paths passed. It does not validate a dataset or prove model accuracy.
