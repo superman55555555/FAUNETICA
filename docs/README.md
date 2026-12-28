@@ -9,6 +9,10 @@ Start with the guide that matches what you want to do. You do not need to read e
 3. [Roadmap](ROADMAP.md) — completed engineering, current priorities, and future work.
 4. [Architecture](ARCHITECTURE.md) — repository structure and boundaries between projects.
 
+## I want to use FAUNETICA from a phone
+
+- [Mobile workflow and support status](MOBILE_WORKFLOW.md) — what can be done from a phone, what requires a cloud runtime or computer, and what is not yet supported.
+
 ## I want to use or contribute code
 
 - [Contributing](../CONTRIBUTING.md) — setup expectations and pull-request checklist.
