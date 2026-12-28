@@ -58,7 +58,9 @@ Do not create a shared package for hypothetical future reuse. Extract common cod
 
 ## 7. Engineering quality gates
 
-RodentAI's automated workflow checks Python 3.10, 3.11, and 3.12. It runs Ruff lint checks and pytest with coverage reporting. Tests use synthetic fixtures and establish software behavior; they do not audit the original research dataset or validate model performance.
+RodentAI's current automated workflow tests Python 3.10–3.15. It runs Ruff formatting and lint checks, pytest with a coverage threshold, dependency and static-security checks, source/wheel packaging checks, and platform smoke tests. Linux and Windows have passed in the recorded baseline; macOS was still queued in the latest expanded run at the time of the last QA update. Check the latest GitHub Actions run before treating any platform as currently green.
+
+These checks establish software behavior for the tested environments. They do not audit the original research dataset or validate model performance. Android and iOS are not currently in the compatibility matrix; see the [mobile workflow and support status](MOBILE_WORKFLOW.md).
 
 Before a dataset is used for training, run the [RodentAI dataset audit](../projects/rodentai/docs/DATASET_AUDIT.md), inspect examples manually, verify provenance, and check for leakage beyond exact duplicate files.
 
