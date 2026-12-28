@@ -40,6 +40,7 @@ The first working engineering tools are being developed in RodentAI:
 
 - New to FAUNETICA? Read this page, then [our vision](docs/VISION.md).
 - Want to understand how the repository is organized? Read [the architecture](docs/ARCHITECTURE.md).
+- Want to use FAUNETICA from a phone? See the [mobile workflow and support status](docs/MOBILE_WORKFLOW.md).
 - Want to see what is planned next? Open [the roadmap](docs/ROADMAP.md).
 - Want to work on the first project? Follow the [RodentAI guide](projects/rodentai/README.md).
 - Want to contribute? Read [CONTRIBUTING.md](CONTRIBUTING.md).
